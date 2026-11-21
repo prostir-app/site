@@ -47,7 +47,7 @@
 	<p class="hint">{scrollHint}</p>
 	<!-- A box that scrolls must be reachable by keyboard to be scrolled (WCAG 2.1.1). -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="scroll" role="region" aria-labelledby="{id}-caption" tabindex="0">
+	<section class="scroll" aria-labelledby="{id}-caption" tabindex="0">
 		<table>
 			<caption id="{id}-caption">{caption}</caption>
 			<thead>
@@ -74,7 +74,7 @@
 				</tbody>
 			{/each}
 		</table>
-	</div>
+	</section>
 </div>
 
 <style>

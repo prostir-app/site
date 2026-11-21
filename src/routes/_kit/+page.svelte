@@ -64,7 +64,7 @@ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/re
 sudo dnf install prostir`;
 </script>
 
-{#snippet specimens()}
+{#snippet specimens(scheme: string)}
 	<h3>Colours</h3>
 	<KitSwatches />
 
@@ -104,7 +104,7 @@ sudo dnf install prostir`;
 
 	<h3>Comparison table</h3>
 	<Legend />
-	<ComparisonTable caption="Main features (sample data)" products={['Prostir', 'Program A', 'Program B', 'Program C']} {groups} highlight={0} />
+	<ComparisonTable caption="Main features, sample data, {scheme}" products={['Prostir', 'Program A', 'Program B', 'Program C']} {groups} highlight={0} />
 
 	<h3>Figure</h3>
 	<Figure src="/media/menu-pc.png" alt="The headset menu with the list of computers" width={1280} height={960} caption="The menu in the headset." />
@@ -115,7 +115,7 @@ sudo dnf install prostir`;
 	<p>Every component of the site in both palettes, light and dark.</p>
 	{#each schemes as s (s.scheme)}
 		<KitScheme scheme={s.scheme} label={s.label}>
-			{@render specimens()}
+			{@render specimens(s.label)}
 		</KitScheme>
 	{/each}
 </Layout>

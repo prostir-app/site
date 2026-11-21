@@ -23,7 +23,7 @@
 <ul class="swatches">
 	{#each tokens as token (token)}
 		<li>
-			<span class="sample" style:background="var(--color-{token})"></span>
+			<span class="sample {token}"></span>
 			<code>{token}</code>
 		</li>
 	{/each}
@@ -50,5 +50,53 @@
 		flex: none;
 		border-radius: var(--radius-small);
 		border: var(--stroke) solid var(--color-control-border);
+	}
+	.sample.background {
+		background: var(--color-background);
+	}
+	.sample.surface {
+		background: var(--color-surface);
+	}
+	.sample.well {
+		background: var(--color-well);
+	}
+	.sample.control {
+		background: var(--color-control);
+	}
+	.sample.control-hover {
+		background: var(--color-control-hover);
+	}
+	.sample.border {
+		background: var(--color-border);
+	}
+	.sample.control-border {
+		background: var(--color-control-border);
+	}
+	.sample.text {
+		background: var(--color-text);
+	}
+	.sample.text-muted {
+		background: var(--color-text-muted);
+	}
+	.sample.accent {
+		background: var(--color-accent);
+	}
+	.sample.accent-hover {
+		background: var(--color-accent-hover);
+	}
+	.sample.accent-ink {
+		background: var(--color-accent-ink);
+	}
+	.sample.focus {
+		background: var(--color-focus);
+	}
+	.sample.ok {
+		background: var(--color-ok);
+	}
+	.sample.warning {
+		background: var(--color-warning);
+	}
+	.sample.danger {
+		background: var(--color-danger);
 	}
 </style>
