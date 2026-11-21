@@ -1,6 +1,7 @@
 <!--
 	The other languages of the site, each leading to this same page in it. With two
-	languages it is one short link (EN or UK); with more, a list in a details element.
+	languages it is one short link (the other language's own short name: Eng, Укр); with
+	more, a list in a details element.
 	A language the page is not translated into says so: there the page is shown in English.
 	Works without a script.
 -->
@@ -19,6 +20,7 @@
 	const current = getLocale();
 	const others = locales.filter((l) => l !== current);
 	const name = (l: Locale) => m.meta_language_name({}, { locale: l });
+	const short = (l: Locale) => m.meta_language_short({}, { locale: l });
 	const english = (l: Locale) => !available.includes(l);
 </script>
 
@@ -26,13 +28,13 @@
 	{@const l = others[0]}
 	<a class="one" href={localizeHref(path, { locale: l })} hreflang={l} lang={l}>
 		<span class="visually-hidden">{name(l)}{#if english(l)}<span lang={current}> ({m.lang_in_english()})</span>{/if}</span>
-		<span aria-hidden="true" translate="no">{l.toUpperCase()}</span>
+		<span aria-hidden="true" translate="no">{short(l)}</span>
 	</a>
 {:else}
 	<details class="lang">
 		<summary>
 			<span class="visually-hidden">{m.lang_label()}:</span>
-			<span translate="no">{current.toUpperCase()}</span>
+			<span translate="no">{short(current)}</span>
 		</summary>
 		<ul>
 			{#each locales as l (l)}
@@ -57,7 +59,7 @@
 		padding: 0 0.625rem;
 		border-radius: var(--radius);
 		color: var(--color-text);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		font-weight: var(--weight-strong);
 		text-decoration: none;
 		cursor: pointer;

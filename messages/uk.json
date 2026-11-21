@@ -1,6 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"meta_language_name": "Українська",
+	"meta_language_short": "Укр",
 	"meta_og_locale": "uk_UA",
 	"meta_script": "cyrillic",
 	"meta_status": "full",

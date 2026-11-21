@@ -3,6 +3,7 @@
 // writes project.inlang/settings.json from those files, so the list of languages is never
 // edited by hand, and checks that each file describes itself:
 //   meta_language_name   the language's own name ("Українська")
+//   meta_language_short  its own short name for the language switch ("Укр")
 //   meta_og_locale       for Open Graph ("uk_UA")
 //   meta_script          the alphabet beside Latin its text needs ("cyrillic"), or "latin":
 //                        the page fetches that font first (src/lib/ui/fonts/)
@@ -60,6 +61,7 @@ function writePseudo() {
 		if (key === '$schema') xx[key] = value;
 		else if (key === 'meta_og_locale') xx[key] = 'en_XA';
 		else if (key === 'meta_script') xx[key] = value;
+		else if (key === 'meta_language_short') xx[key] = 'Xx';
 		else if (key === 'meta_status') xx[key] = 'partial';
 		else xx[key] = pseudoValue(value);
 	}
@@ -87,7 +89,7 @@ export function prepareLocales() {
 	const problems = [];
 	for (const code of locales) {
 		const m = readMessages(code);
-		for (const key of ['meta_language_name', 'meta_og_locale', 'meta_script', 'meta_status']) {
+		for (const key of ['meta_language_name', 'meta_language_short', 'meta_og_locale', 'meta_script', 'meta_status']) {
 			if (typeof m[key] !== 'string' || m[key] === '') problems.push(`messages/${code}.json: ${key} is missing`);
 		}
 		const font = new URL(`../src/lib/ui/fonts/commissioner-${m.meta_script}-wght-normal.woff2`, import.meta.url);
