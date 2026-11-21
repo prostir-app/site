@@ -1,0 +1,37 @@
+# Sizes for the web pages. Colours, radii and line widths come from the window's themes
+# (crates/prostir-window/themes/*.toml); scripts/tokens.js turns both into CSS variables.
+
+# Spacing scale, rem.
+[space]
+2xs = 0.25
+xs = 0.5
+s = 0.75
+m = 1
+l = 1.5
+xl = 2.5
+2xl = 4
+
+# Type scale, rem: [at a 360 px wide screen, at 1280 px and wider], smooth in between.
+[text]
+small = [0.8125, 0.875]
+body = [1, 1.0625]
+lead = [1.125, 1.25]
+h3 = [1.125, 1.25]
+h2 = [1.375, 1.75]
+h1 = [1.75, 2.75]
+
+[line]
+body = 1.6
+heading = 1.2
+
+# Widths. The gutter is the space at the page edges, rem, smooth like the type.
+[width]
+text = "68ch"
+page = "72rem"
+gutter = [1, 2]
+# Below this the layout is the phone one (in media queries; CSS variables cannot be
+# used there, so components repeat the number).
+narrow = "45rem"
+
+[font]
+mono = "Noto Sans Mono"

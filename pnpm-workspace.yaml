@@ -1,0 +1,2 @@
+# Only versions that have been public for two weeks, the dependencies of dependencies too.
+minimumReleaseAge: 20160
