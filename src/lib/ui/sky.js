@@ -71,7 +71,7 @@ void main(){
 /**
  * Draws the sky behind the scene; returns { draw } for scene.js, or null without WebGL.
  * @param {HTMLElement} scene
- * @param {{ yaw: number, P: number, R: number, oy: number, mons: { th: number }[] }} S
+ * @param {{ yaw: number, P: number, R: number, oy: number, cx: number, mons: { th: number }[] }} S
  */
 export function init(scene, S) {
   const canvas = document.createElement('canvas');
@@ -113,7 +113,7 @@ export function init(scene, S) {
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(U.uSize, w, h);
-      gl.uniform2f(U.uOrigin, w * 0.5, S.oy); // the horizon, where the monitors stand
+      gl.uniform2f(U.uOrigin, S.cx, S.oy); // the horizon, where the monitors stand
       gl.uniform1f(U.uP, S.P);
       gl.uniform1f(U.uR, S.R);
       gl.uniform1f(U.uYaw, (S.yaw * Math.PI) / 180);

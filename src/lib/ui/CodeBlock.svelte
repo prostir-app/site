@@ -65,7 +65,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
-		min-height: 2.25rem;
+		min-height: 2.75rem;
 		padding: 0 0.625rem;
 		border: var(--stroke) solid var(--color-code-border);
 		border-radius: var(--radius-small);

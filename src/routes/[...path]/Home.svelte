@@ -7,6 +7,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { href } from '#lib/site/href.ts';
 	import { fillData, installSystems, compareDraft } from '#lib/site/data.ts';
+	import { localMedia } from '#lib/site/media.ts';
 	import type { PageMeta } from '#lib/site/content.ts';
 	import type { IconName } from '#lib/ui/Icon.svelte';
 	import HeroScene from '#lib/ui/HeroScene.svelte';
@@ -34,7 +35,7 @@
 
 	type Link = { label: string; path: string };
 	interface Home {
-		hero: { heading: string; lead: string; facts: string; install: string; second: string; sides: string };
+		hero: { heading: string; lead: string; facts: string; install: string; second: string };
 		monitors: {
 			video: { title: string; short: string; play: string; note: string };
 			arrangement: { title: string; short: string; alt: string; note: string };
@@ -55,7 +56,7 @@
 	let { meta }: { meta: PageMeta } = $props();
 	const h = $derived(meta as unknown as PageMeta & Home);
 	const mon = $derived(h.monitors);
-	const menuShot = $derived(meta.menu_image === 'uk' ? '/media/menu-monitors-uk.webp' : '/media/menu-monitors.webp');
+	const menuShot = localMedia('menu-monitors.webp');
 </script>
 
 <HeroScene
@@ -64,7 +65,6 @@
 	facts={h.hero.facts}
 	left={mon.video.short}
 	right={mon.desktop.short}
-	sidesHint={h.hero.sides}
 >
 	{#snippet actions()}
 		<Button href={href('/install/')} icon="install" wide>{h.hero.install}</Button>

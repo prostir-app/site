@@ -3,14 +3,12 @@ kind: home
 title: Extra monitors for your PC, around you in a VR headset
 seo_title: "Prostir: virtual monitors for %os% in a VR headset"
 description: "A free, open-source app: up to six virtual monitors for %desktops% around you in a %headsets%. An Immersed alternative for %os%."
-menu_image: en
 hero:
   heading: Extra monitors for your PC, around you in a VR headset
   lead: "Real monitors for your computer, not pictures of windows: windows move onto them, and the mouse crosses from one screen to the next where they meet."
   facts: Free, open source (GPL-3.0), no account. Latest version 0.1.1.
   install: Install Prostir
   second: What Prostir does
-  sides: "Two more monitors stand at the sides, Video and Desktops: drag empty space to look around."
 monitors:
   video:
     title: Video from the headset
@@ -29,7 +27,7 @@ monitors:
   menu:
     title: The menu in the headset
     short: Menu
-    alt: "The menu in the headset, Monitors tab: the monitor map, the laptop screen, Line up, profiles, layout, curve, follow my head, stick together and the cinema screen"
+    alt: "The menu in the headset, Monitors tab: the monitor map, a screen of the PC shown or hidden, Line up, save as a profile, sizes of new monitors, layout, curve, follow my head, stick together, drag one or all, and the cinema screen"
     note: Monitors, profiles, cinema, sound and microphone right in the headset, with hands or controllers.
   desktop:
     title: Your desktop

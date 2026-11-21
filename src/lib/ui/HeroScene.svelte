@@ -26,11 +26,9 @@
 		/** Short names of the monitors at the far left and right, for the turn buttons. */
 		left: string;
 		right: string;
-		/** Says which two monitors wait at the sides. */
-		sidesHint: string;
 	}
 
-	let { heading, lead, facts, actions, children, left, right, sidesHint }: Props = $props();
+	let { heading, lead, facts, actions, children, left, right }: Props = $props();
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -45,10 +43,6 @@
 			<div class="world" data-world>{@render children()}</div>
 		</section>
 		<div class="foot" data-foot data-needs-js data-pagefind-ignore>
-			<p class="hint" id="scene-hint">
-				<span class="wide">{sidesHint} {m.scene_hint_drag()} <span>{m.scene_hint_keys()}</span></span>
-				<span class="tap">{m.scene_hint_tap()}</span>
-			</p>
 			<div class="controls">
 				<button type="button" class="vbtn" data-turn-to="-2"><Icon name="turn" flip /><span>{left}</span></button>
 				<button type="button" class="vbtn" data-turn-to="0">{m.scene_front()}</button>
@@ -57,7 +51,10 @@
 				<button type="button" class="vbtn quiet" data-reset>{m.scene_reset()}</button>
 			</div>
 		</div>
-		<p class="visually-hidden" role="status" data-live data-moved={m.scene_moved()} data-stuck={m.scene_stuck()}></p>
+		<!-- How to move a monitor, for screen readers (the frames point here); seeing the
+		     grab cursor and the frame lift on hover says the same. -->
+		<p class="visually-hidden" id="scene-hint">{m.scene_hint_drag()} {m.scene_hint_keys()}</p>
+		<p class="visually-hidden" role="status" data-live data-moved={m.scene_moved()} data-stuck={m.scene_stuck()} data-picked={m.scene_picked()}></p>
 	</div>
 </section>
 
@@ -100,6 +97,21 @@
 		box-shadow: 0 16px 40px var(--color-panel-shadow);
 		user-select: text;
 	}
+	/* a short wide window: the words at the left, the monitors to their right (scene.js) */
+	:global(.is-side) .panel {
+		width: min(27rem, 40%);
+		margin-top: var(--space-4);
+		padding: var(--space-4) var(--space-5);
+	}
+	:global(.is-side) .foot {
+		inset-inline-start: var(--side);
+	}
+	:global(.is-side) h1 {
+		font-size: var(--text-hero-side);
+	}
+	:global(.is-side) .lead {
+		margin-bottom: var(--space-4);
+	}
 	h1 {
 		font-size: var(--text-hero);
 		margin-bottom: var(--space-3);
@@ -124,11 +136,11 @@
 		position: absolute;
 		inset: 0;
 		perspective: var(--p, 1000px);
-		perspective-origin: 50% var(--oy, 500px);
+		perspective-origin: var(--cx, 50%) var(--oy, 500px);
 	}
 	.world {
 		position: absolute;
-		left: 50%;
+		left: var(--cx, 50%);
 		top: var(--oy, 500px);
 		width: 0;
 		height: 0;
@@ -141,29 +153,10 @@
 		inset-inline: max(var(--space-4), calc(50% - 40rem));
 		bottom: var(--space-4);
 		display: flex;
+		flex-wrap: wrap;
 		align-items: flex-end;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--space-3);
-	}
-	.hint {
-		max-width: 29.5rem;
-		margin: 0;
-		padding: var(--space-2) var(--space-3);
-		border: var(--stroke) solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-surface);
-		color: var(--color-text-muted);
-		font-size: 0.85rem;
-		line-height: 1.45;
-	}
-	.tap {
-		display: none;
-	}
-	:global(.is-compact) .hint .wide {
-		display: none;
-	}
-	:global(.is-compact) .hint .tap {
-		display: inline;
 	}
 	.controls {
 		display: flex;
@@ -204,8 +197,7 @@
 	.vbtn[hidden] {
 		display: none;
 	}
-	:global(.has-focus) [data-turn-to],
-	:global(.has-focus) .hint {
+	:global(.has-focus) [data-turn-to] {
 		display: none;
 	}
 	:global(.has-focus) .controls {
@@ -263,11 +255,6 @@
 			flex-direction: column;
 			align-items: stretch;
 			gap: var(--space-2);
-		}
-		.hint {
-			max-width: none;
-			padding: 0.375rem var(--space-3);
-			font-size: 0.78rem;
 		}
 		.controls {
 			justify-content: space-between;

@@ -53,15 +53,32 @@
 		border-radius: var(--radius-small);
 		background: var(--color-surface);
 		color: var(--color-text);
+		/* moves are instant: see .just-stuck */
 		transition:
-			transform 0.22s ease-out,
 			opacity 0.2s,
 			box-shadow 0.16s;
+	}
+	/* The whole monitor is the handle (scene.js): a grab cursor, and on hover its frame
+	   darkens and it lifts a little, as one about to be picked up. Its own controls keep
+	   their usual cursor and never start a drag. */
+	:global(html.js) :global(.scene:not(.is-compact):not(.is-flat)) .mon {
+		cursor: grab;
+	}
+	:global(html.js) :global(.scene:not(.is-compact):not(.is-flat)) .mon:hover {
+		border-color: var(--color-control-border);
+		box-shadow: 0 10px 28px var(--color-panel-shadow);
+	}
+	.mon :global(:is(a, button, input, select, label, video, [role='tab'])) {
+		cursor: pointer;
+	}
+	.mon :global(pre) {
+		cursor: auto;
 	}
 	.portrait {
 		width: calc(var(--w, 27.5rem) * 0.62);
 	}
 	:global(.is-drag).mon {
+		cursor: grabbing;
 		transition: none;
 		box-shadow: 0 20px 44px var(--color-panel-shadow);
 	}
@@ -69,15 +86,10 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 		padding: 0 var(--space-3);
 		border-bottom: var(--stroke) solid var(--color-border);
 		font-size: 0.8125rem;
-		cursor: grab;
-		touch-action: none;
-	}
-	:global(.is-drag) .bar {
-		cursor: grabbing;
 	}
 	.name {
 		font-weight: 620;
@@ -126,6 +138,10 @@
 		opacity: 1;
 	}
 	:global(.just-stuck).mon {
+		transition:
+			transform 0.22s ease-out,
+			opacity 0.2s,
+			box-shadow 0.16s;
 		animation: stuck 0.32s ease-out;
 	}
 	@keyframes stuck {
@@ -172,24 +188,11 @@
 		outline: 8px solid var(--color-focus);
 		outline-offset: 6px;
 	}
-	/* Without the script or with reduced motion: a card in the grid; the front three first. */
+	/* Without the script or with reduced motion: a card in the grid, in the order they stand. */
 	:global(html:not(.js)) .mon,
 	:global(.is-flat) .mon {
 		position: relative;
 		width: auto;
 		transform: none;
-		order: 3;
-	}
-	:global(html:not(.js)) .mon[data-place='0'],
-	:global(.is-flat) .mon[data-place='0'] {
-		order: 0;
-	}
-	:global(html:not(.js)) .mon[data-place='1'],
-	:global(.is-flat) .mon[data-place='1'] {
-		order: 1;
-	}
-	:global(html:not(.js)) .mon[data-place='-1'],
-	:global(.is-flat) .mon[data-place='-1'] {
-		order: 2;
 	}
 </style>

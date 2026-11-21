@@ -1,5 +1,5 @@
 // How the site behaves (the checks of the approved prototype D): the home page's first
-// screen at six sizes, the hero scene, the header and breadcrumbs, search, deep links,
+// screen at the usual window sizes (tests/hero.spec.ts checks the scene's geometry), the hero scene, the header and breadcrumbs, search, deep links,
 // the phone layout, the pages without a script, and no errors in the console.
 import { test, expect, type Page } from '@playwright/test';
 import { PAGES as BUILT } from './pages.ts';
@@ -17,7 +17,7 @@ const inFirstScreen = (page: Page, selector: string) =>
 	});
 
 // The heading, the main action and the three main monitors fit the first screen.
-for (const [w, h] of [[1280, 800], [1440, 900], [1024, 700], [768, 1024], [390, 844], [360, 740]] as const) {
+for (const [w, h] of [[1024, 600], [1200, 560], [1280, 720], [1280, 800], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440], [768, 1024], [390, 844], [360, 740]] as const) {
 	for (const home of HOMES) {
 		test(`first screen at ${w}×${h}: ${home}`, async ({ browser }) => {
 			const context = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });

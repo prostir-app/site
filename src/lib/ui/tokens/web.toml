@@ -54,6 +54,8 @@ h3 = [1.05, 1.1]
 h2 = [1.5, 1.95]
 h1 = [1.85, 2.75]
 hero = [1.6, 2.5]
+# the hero heading beside the monitors, in a short wide window
+hero-side = [1.6, 2]
 
 [line]
 body = 1.65

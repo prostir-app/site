@@ -31,7 +31,8 @@
 		gap: var(--space-2);
 	}
 	.chip {
-		min-height: 2.25rem;
+		min-height: 2.75rem;
+		min-width: 2.75rem;
 		padding: 0 var(--space-3);
 		border: var(--stroke) solid var(--color-border);
 		border-radius: var(--radius-small);
