@@ -4,6 +4,7 @@
 	with the script.
 -->
 <script lang="ts">
+	import { m } from '#lib/paraglide/messages.js';
 	import { highlight, type CodeLang } from './highlight.ts';
 
 	interface Props {
@@ -11,20 +12,18 @@
 		lang?: CodeLang;
 		/** Shown above the code; "Terminal" for shell commands by default. */
 		label?: string;
-		copyLabel?: string;
-		copiedLabel?: string;
 	}
 
-	let { code, lang = 'sh', label, copyLabel = 'Copy', copiedLabel = 'Copied' }: Props = $props();
+	let { code, lang = 'sh', label }: Props = $props();
 
 	const html = $derived(highlight(code, lang));
-	const title = $derived(label ?? (lang === 'sh' ? 'Terminal' : lang === 'text' ? '' : lang.toUpperCase()));
+	const title = $derived(label ?? (lang === 'sh' ? m.code_terminal() : lang === 'text' ? '' : lang.toUpperCase()));
 </script>
 
 <div class="code" data-code>
 	<div class="bar">
 		<span class="title">{title}</span>
-		<button type="button" class="copy" data-copy data-copied={copiedLabel} hidden>{copyLabel}</button>
+		<button type="button" class="copy" data-copy data-copied={m.code_copied()} hidden>{m.code_copy()}</button>
 		<span class="visually-hidden" role="status"></span>
 	</div>
 	<!-- The HTML comes from Shiki, made from text in this repository. tabindex lets the

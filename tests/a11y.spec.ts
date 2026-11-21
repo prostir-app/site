@@ -3,7 +3,11 @@
 // choice; skip link and landmarks; visible focus; tables; reduced motion; narrow screens.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { PAGES, KIT } from './pages.ts';
+import { PAGES as BUILT, KIT } from './pages.ts';
+
+// The pseudo language (/xx/) only finds strings written in code; it has no valid lang
+// and is never published, so the accessibility checks skip it.
+const PAGES = BUILT.filter((p) => !p.startsWith('/xx/'));
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 

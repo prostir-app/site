@@ -1,19 +1,14 @@
 <!-- What the marks of a comparison mean, in words. -->
 <script lang="ts">
-	import Mark, { MARK_WORDS, type MarkValue } from './Mark.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import Mark, { type MarkValue } from './Mark.svelte';
 
-	interface Props {
-		label?: string;
-		words?: Record<MarkValue, string>;
-	}
-
-	let { label = 'Legend', words = MARK_WORDS }: Props = $props();
 	const values: MarkValue[] = ['yes', 'partial', 'no', 'unknown'];
 </script>
 
-<ul class="legend" aria-label={label}>
+<ul class="legend" aria-label={m.legend_label()}>
 	{#each values as value (value)}
-		<li><Mark {value} {words} /></li>
+		<li><Mark {value} /></li>
 	{/each}
 </ul>
 

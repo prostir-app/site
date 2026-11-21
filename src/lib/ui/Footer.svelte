@@ -1,27 +1,16 @@
 <!-- The bottom of every page: theme choice, licence, trademarks, source. -->
 <script lang="ts">
+	import { m } from '#lib/paraglide/messages.js';
 	import ThemeSwitcher from './ThemeSwitcher.svelte';
-
-	interface Props {
-		licence?: string;
-		trademarks?: string;
-		sourceLabel?: string;
-	}
-
-	let {
-		licence = 'Prostir is free software under the GNU GPL 3.0 or later.',
-		trademarks = 'Names of other products belong to their owners. Prostir is not affiliated with them.',
-		sourceLabel = 'Source code on GitHub'
-	}: Props = $props();
 </script>
 
 <footer class="footer">
 	<div class="inner">
 		<ThemeSwitcher />
 		<div class="text">
-			<p><a href="https://github.com/OlexiyOdarchuk/prostir">{sourceLabel}</a></p>
-			<p>{licence}</p>
-			<p>{trademarks}</p>
+			<p><a href="https://github.com/OlexiyOdarchuk/prostir">{m.footer_source()}</a></p>
+			<p>{m.footer_licence()}</p>
+			<p>{m.footer_trademarks()}</p>
 		</div>
 	</div>
 </footer>

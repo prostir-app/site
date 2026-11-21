@@ -3,24 +3,27 @@
 	follows the system's light or dark setting with the default palette.
 -->
 <script lang="ts">
-	interface Props {
-		themeLabel?: string;
-		themes?: { system: string; light: string; dark: string };
-		paletteLabel?: string;
-		palettes?: { ink: string; graphite: string };
-	}
+	import { m } from '#lib/paraglide/messages.js';
 
-	let {
-		themeLabel = 'Theme',
-		themes = { system: 'System', light: 'Light', dark: 'Dark' },
-		paletteLabel = 'Colours',
-		palettes = { ink: 'Prostir', graphite: 'Neutral' }
-	}: Props = $props();
-
-	const groups = $derived([
-		{ name: 'theme', legend: themeLabel, options: Object.entries(themes) },
-		{ name: 'palette', legend: paletteLabel, options: Object.entries(palettes) }
-	]);
+	const groups = [
+		{
+			name: 'theme',
+			legend: m.theme_label(),
+			options: [
+				['system', m.theme_system()],
+				['light', m.theme_light()],
+				['dark', m.theme_dark()]
+			]
+		},
+		{
+			name: 'palette',
+			legend: m.palette_label(),
+			options: [
+				['ink', m.palette_ink()],
+				['graphite', m.palette_graphite()]
+			]
+		}
+	];
 </script>
 
 <div class="switcher" data-theme-choice hidden>

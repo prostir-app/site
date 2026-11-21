@@ -1,0 +1,50 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"meta_language_name": "English",
+	"meta_og_locale": "en_US",
+	"meta_status": "full",
+
+	"skip_to_content": "Skip to content",
+	"header_home": "Prostir, home page",
+	"lang_label": "Language",
+	"lang_in_english": "in English",
+
+	"footer_source": "Source code on GitHub",
+	"footer_licence": "Prostir is free software under the GNU GPL 3.0 or later.",
+	"footer_trademarks": "Names of other products belong to their owners. Prostir is not affiliated with them.",
+
+	"theme_label": "Theme",
+	"theme_system": "As in the system",
+	"theme_light": "Light",
+	"theme_dark": "Dark",
+	"palette_label": "Palette",
+	"palette_ink": "Prostir",
+	"palette_graphite": "Neutral",
+
+	"callout_note": "Note",
+	"callout_tip": "Tip",
+	"callout_warning": "Warning",
+	"callout_danger": "Danger",
+	"callout_untranslated": "Not translated yet",
+	"untranslated_text": "This page is not translated yet and is shown in English.",
+	"untranslated_help": "Help translate",
+
+	"mark_yes": "Yes",
+	"mark_partial": "Partly",
+	"mark_no": "No",
+	"mark_unknown": "No reliable data",
+	"legend_label": "Legend",
+	"table_feature": "Feature",
+	"table_scroll_hint": "On a narrow screen, scroll the table sideways to see every program.",
+
+	"code_terminal": "Terminal",
+	"code_copy": "Copy",
+	"code_copied": "Copied",
+	"os_tabs_label": "System",
+
+	"home_description": "Prostir adds virtual monitors to a Linux computer with KDE Plasma or Hyprland, around you in a Meta Quest headset. Free and open source.",
+	"home_heading": "Virtual monitors for Linux in a Meta Quest headset",
+	"home_lead": "Prostir adds real monitors to KDE Plasma and Hyprland and shows them around you in the headset, over Wi-Fi or a USB cable. Free and open source, no account needed.",
+	"home_download": "Download",
+	"home_guide": "Read the guide"
+}

@@ -3,12 +3,15 @@
 	data" is its own answer, not a "No".
 -->
 <script lang="ts" module>
+	import { m } from '#lib/paraglide/messages.js';
+
 	export type MarkValue = 'yes' | 'partial' | 'no' | 'unknown';
-	export const MARK_WORDS: Record<MarkValue, string> = {
-		yes: 'Yes',
-		partial: 'Partly',
-		no: 'No',
-		unknown: 'No reliable data'
+	/** The plain word for each answer, in the page's language. */
+	export const markWord: Record<MarkValue, () => string> = {
+		yes: m.mark_yes,
+		partial: m.mark_partial,
+		no: m.mark_no,
+		unknown: m.mark_unknown
 	};
 </script>
 
@@ -19,10 +22,9 @@
 		word?: string;
 		/** A few words under it, such as "on the paid plan". */
 		note?: string;
-		words?: Record<MarkValue, string>;
 	}
 
-	let { value, word, note, words = MARK_WORDS }: Props = $props();
+	let { value, word, note }: Props = $props();
 </script>
 
 <span class="mark {value}">
@@ -39,7 +41,7 @@
 		{/if}
 	</svg>
 	<span class="text">
-		<span class="word">{word ?? words[value]}</span>
+		<span class="word">{word ?? markWord[value]()}</span>
 		{#if note}<span class="note">{note}</span>{/if}
 	</span>
 </span>

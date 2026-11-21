@@ -19,6 +19,7 @@
 </script>
 
 <script lang="ts">
+	import { m } from '#lib/paraglide/messages.js';
 	import Mark from './Mark.svelte';
 
 	interface Props {
@@ -27,24 +28,15 @@
 		groups: ComparisonGroup[];
 		/** The column to set apart (the program the page is about), by index. */
 		highlight?: number;
-		featureLabel?: string;
-		scrollHint?: string;
 	}
 
-	let {
-		caption,
-		products,
-		groups,
-		highlight,
-		featureLabel = 'Feature',
-		scrollHint = 'On a narrow screen, scroll the table sideways to see every program.'
-	}: Props = $props();
+	let { caption, products, groups, highlight }: Props = $props();
 
 	const id = $props.id();
 </script>
 
 <div class="comparison">
-	<p class="hint">{scrollHint}</p>
+	<p class="hint">{m.table_scroll_hint()}</p>
 	<!-- A box that scrolls must be reachable by keyboard to be scrolled (WCAG 2.1.1). -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<section class="scroll" aria-labelledby="{id}-caption" tabindex="0">
@@ -52,7 +44,7 @@
 			<caption id="{id}-caption">{caption}</caption>
 			<thead>
 				<tr>
-					<th scope="col" class="feature">{featureLabel}</th>
+					<th scope="col" class="feature">{m.table_feature()}</th>
 					{#each products as product, i (product)}
 						<th scope="col" class:own={i === highlight}>{product}</th>
 					{/each}

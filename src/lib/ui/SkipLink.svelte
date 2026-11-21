@@ -1,9 +1,9 @@
 <!-- The first stop of the Tab key: straight to the page's content. -->
 <script lang="ts">
-	let { label = 'Skip to content' }: { label?: string } = $props();
+	import { m } from '#lib/paraglide/messages.js';
 </script>
 
-<a class="skip" href="#main">{label}</a>
+<a class="skip" href="#main">{m.skip_to_content()}</a>
 
 <style>
 	.skip {

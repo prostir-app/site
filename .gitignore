@@ -5,3 +5,6 @@ build/
 test-results/
 playwright-report/
 src/lib/ui/tokens/generated.css
+project.inlang/
+src/lib/paraglide/
+messages/xx.json

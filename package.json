@@ -10,19 +10,23 @@
     "node": ">=22.22"
   },
   "scripts": {
-    "tokens": "node scripts/tokens.js",
-    "dev": "node scripts/tokens.js && vite dev",
-    "build": "node scripts/tokens.js && vite build && node scripts/postbuild.js",
+    "prepare:site": "node scripts/prepare.js",
+    "dev": "node scripts/prepare.js && vite dev",
+    "build": "node scripts/prepare.js && vite build && node scripts/postbuild.js",
     "preview": "vite preview",
-    "check": "node scripts/tokens.js && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check": "node scripts/prepare.js && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "check:contrast": "node scripts/contrast.js",
     "check:html": "html-validate \"build/**/*.html\"",
     "check:a11y": "playwright test",
     "check:budget": "node scripts/budget.js",
-    "check:lighthouse": "lhci autorun"
+    "check:lighthouse": "lhci autorun",
+    "check:translations": "node scripts/translations.js",
+    "check:pseudo": "node scripts/pseudo-check.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@inlang/paraglide-js": "3.2.1",
+    "@inlang/plugin-message-format": "4.6.0",
     "@lhci/cli": "0.16.0",
     "@playwright/test": "1.65.0",
     "@sveltejs/adapter-static": "4.0.1",

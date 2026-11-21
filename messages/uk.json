@@ -1,0 +1,50 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"meta_language_name": "Українська",
+	"meta_og_locale": "uk_UA",
+	"meta_status": "full",
+
+	"skip_to_content": "Перейти до змісту",
+	"header_home": "Prostir, головна сторінка",
+	"lang_label": "Мова",
+	"lang_in_english": "англійською",
+
+	"footer_source": "Вихідний код на GitHub",
+	"footer_licence": "Prostir: вільна програма за ліцензією GNU GPL 3.0 або новішою.",
+	"footer_trademarks": "Назви інших продуктів належать їхнім власникам. Prostir з ними не пов'язаний.",
+
+	"theme_label": "Тема",
+	"theme_system": "Як у системі",
+	"theme_light": "Світла",
+	"theme_dark": "Темна",
+	"palette_label": "Палітра",
+	"palette_ink": "Prostir",
+	"palette_graphite": "Нейтральна",
+
+	"callout_note": "Примітка",
+	"callout_tip": "Порада",
+	"callout_warning": "Увага",
+	"callout_danger": "Небезпека",
+	"callout_untranslated": "Ще не перекладено",
+	"untranslated_text": "Ця сторінка ще не перекладена, показано англійською.",
+	"untranslated_help": "Допомогти з перекладом",
+
+	"mark_yes": "Так",
+	"mark_partial": "Частково",
+	"mark_no": "Ні",
+	"mark_unknown": "Немає надійних даних",
+	"legend_label": "Позначки",
+	"table_feature": "Можливість",
+	"table_scroll_hint": "На вузькому екрані гортайте таблицю вбік, щоб побачити всі програми.",
+
+	"code_terminal": "Термінал",
+	"code_copy": "Копіювати",
+	"code_copied": "Скопійовано",
+	"os_tabs_label": "Система",
+
+	"home_description": "Prostir додає віртуальні монітори комп'ютеру з Linux (KDE Plasma або Hyprland) навколо вас у шоломі Meta Quest. Вільна програма з відкритим кодом.",
+	"home_heading": "Віртуальні монітори для Linux у шоломі Meta Quest",
+	"home_lead": "Prostir додає справжні монітори в KDE Plasma і Hyprland і показує їх навколо вас у шоломі, по Wi-Fi або кабелю USB. Вільна програма з відкритим кодом, без облікового запису.",
+	"home_download": "Завантажити",
+	"home_guide": "Посібник"
+}

@@ -25,23 +25,23 @@
 
 <script lang="ts">
 	import { setContext, type Snippet } from 'svelte';
+	import { m } from '#lib/paraglide/messages.js';
 
 	interface Props {
 		items: OsItem[];
 		/** Heading level of each system when the tabs are not active. */
 		level?: 2 | 3 | 4;
-		label?: string;
 		children: Snippet;
 	}
 
-	let { items, level = 3, label = 'System', children }: Props = $props();
+	let { items, level = 3, children }: Props = $props();
 	const uid = $props.id();
 
 	setContext<OsTabsContext>(OS_TABS, { uid, items: () => items, level: () => level });
 </script>
 
 <div class="os-tabs" data-os-tabs>
-	<div class="list" role="tablist" aria-label={label} hidden>
+	<div class="list" role="tablist" aria-label={m.os_tabs_label()} hidden>
 		{#each items as item, i (item.id)}
 			<button
 				type="button"

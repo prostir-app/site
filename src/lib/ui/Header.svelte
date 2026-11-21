@@ -1,14 +1,26 @@
-<!-- The top bar: the name of the app as a link home. Sections join it as they appear. -->
+<!-- The top bar: the name of the app as a link home, and the language. -->
 <script lang="ts">
-	let { homeLabel = 'Prostir, home page' }: { homeLabel?: string } = $props();
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref, type Locale } from '#lib/paraglide/runtime.js';
+	import LangSwitcher from './LangSwitcher.svelte';
+
+	interface Props {
+		/** The page's address in English. */
+		path: string;
+		/** The languages the page is written in. */
+		available: readonly Locale[];
+	}
+
+	let { path, available }: Props = $props();
 </script>
 
 <header class="header">
 	<div class="inner">
-		<a class="brand" href="/" aria-label={homeLabel}>
+		<a class="brand" href={localizeHref('/', { locale: getLocale() })} aria-label={m.header_home()}>
 			<img src="/icon.svg" alt="" width="32" height="32">
-			<span>Prostir</span>
+			<span translate="no">Prostir</span>
 		</a>
+		<LangSwitcher {path} {available} />
 	</div>
 </header>
 

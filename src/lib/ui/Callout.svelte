@@ -4,17 +4,11 @@
 -->
 <script lang="ts" module>
 	export type CalloutKind = 'note' | 'tip' | 'warning' | 'danger' | 'untranslated';
-	export const CALLOUT_TITLES: Record<CalloutKind, string> = {
-		note: 'Note',
-		tip: 'Tip',
-		warning: 'Warning',
-		danger: 'Danger',
-		untranslated: 'Not translated yet'
-	};
 </script>
 
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { m } from '#lib/paraglide/messages.js';
 
 	interface Props {
 		kind?: CalloutKind;
@@ -23,6 +17,14 @@
 	}
 
 	let { kind = 'note', title, children }: Props = $props();
+
+	const TITLES = {
+		note: m.callout_note,
+		tip: m.callout_tip,
+		warning: m.callout_warning,
+		danger: m.callout_danger,
+		untranslated: m.callout_untranslated
+	};
 </script>
 
 <div class="callout {kind}" role="note">
@@ -38,7 +40,7 @@
 				<path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8 7v4.5M8 4.5v.5" />
 			{/if}
 		</svg>
-		<span>{title ?? CALLOUT_TITLES[kind]}</span>
+		<span>{title ?? TITLES[kind]()}</span>
 	</p>
 	<div class="body">{@render children()}</div>
 </div>

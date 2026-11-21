@@ -3,7 +3,8 @@ import { readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const build = fileURLToPath(new URL('../build/', import.meta.url));
+export const BUILD = fileURLToPath(new URL('../build/', import.meta.url));
+const build = BUILD;
 
 function walk(dir: string): string[] {
 	return readdirSync(dir).flatMap((name) => {

@@ -110,7 +110,7 @@ sudo dnf install prostir`;
 	<Figure src="/media/menu-pc.png" alt="The headset menu with the list of computers" width={1280} height={960} caption="The menu in the headset." />
 {/snippet}
 
-<Layout title="UI kit" description="Every component of the site in both palettes, light and dark. For development and previews only." noindex>
+<Layout title="UI kit" description="Every component of the site in both palettes, light and dark. For development and previews only.">
 	<h1 id="top">UI kit</h1>
 	<p>Every component of the site in both palettes, light and dark.</p>
 	{#each schemes as s (s.scheme)}
