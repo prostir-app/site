@@ -38,7 +38,9 @@ const problems = (page: Page, fresh: boolean) =>
 			for (const n of mons) {
 				if (m.place >= n.place) continue;
 				const row = m.y - m.h < n.y && n.y - n.h < m.y;
-				if (row && Math.abs(m.th - n.th) < m.a + n.a + 0.5) out.push(`${m.id} touches ${n.id}`);
+				// drawn edge to edge at most: a point at angle t is drawn at P * tan(t), so
+				// edges at angles apart are drawn apart
+				if (row && Math.abs(m.th - n.th) < m.a + n.a - 1e-3) out.push(`${m.id} cuts into ${n.id}`);
 			}
 		// what is drawn: a monitor behind the viewer is not
 		const seen = mons.filter((m) => Math.abs(m.th - yaw) < 80);
@@ -151,6 +153,88 @@ test('hero: a monitor moves by any part that is not a control, and stops at its 
 	await reset(page);
 	await drag(page, (await freePoint(page, 'm-menu'))!, 30, 0);
 	expect(await page.locator('[data-world]').evaluate((x) => getComputedStyle(x).getPropertyValue('--yaw'))).toBe('0.00deg');
+});
+
+/** How many pixels differ between two screenshots, outside the given boxes. */
+const differ = (page: Page, a: Buffer, b: Buffer, skip: { x: number; y: number; width: number; height: number }[] = []) =>
+	page.evaluate(
+		async ({ a, b, skip }) => {
+			const load = (src: string) =>
+				new Promise<ImageData>((done) => {
+					const img = new Image();
+					img.onload = () => {
+						const c = document.createElement('canvas');
+						c.width = img.width;
+						c.height = img.height;
+						const g = c.getContext('2d')!;
+						g.drawImage(img, 0, 0);
+						done(g.getImageData(0, 0, img.width, img.height));
+					};
+					img.src = `data:image/png;base64,${src}`;
+				});
+			const [x, y] = await Promise.all([load(a), load(b)]);
+			let n = 0;
+			for (let i = 0; i < x.data.length; i += 4) {
+				const px = (i / 4) % x.width;
+				const py = Math.floor(i / 4 / x.width);
+				if (skip.some((r) => px >= r.x - 3 && px <= r.x + r.width + 3 && py >= r.y - 3 && py <= r.y + r.height + 3)) continue;
+				const d = Math.max(...[0, 1, 2].map((k) => Math.abs((x.data[i + k] ?? 0) - (y.data[i + k] ?? 0))));
+				if (d > 24) n++;
+			}
+			return n;
+		},
+		{ a: a.toString('base64'), b: b.toString('base64'), skip }
+	);
+
+for (const [w, h] of [[980, 700], [1200, 560], [1440, 900]] as const) {
+	test(`hero at ${w}×${h}: a monitor let go by its neighbour sticks edge to edge, a hairline apart`, async ({ browser }) => {
+		const context = await browser.newContext({ viewport: { width: w, height: h } });
+		const page = await context.newPage();
+		await page.goto('/uk/');
+		await page.waitForTimeout(300);
+		// away from the one in front, then back into it
+		for (const dx of [-120, 400]) await drag(page, (await freePoint(page, 'm-arrangement'))!, dx, 0);
+		await expect(page.locator('[data-live]')).toHaveText('Прилипло до сусіда');
+		const a = (await page.locator('[data-mon="m-arrangement"]').boundingBox())!;
+		const b = (await page.locator('[data-mon="m-install"]').boundingBox())!;
+		const gap = b.x - (a.x + a.width);
+		expect(gap, 'the gap on the screen, px').toBeGreaterThanOrEqual(-0.5);
+		expect(gap, 'the gap on the screen, px').toBeLessThanOrEqual(5);
+		expect(await problems(page, false)).toEqual([]);
+		await context.close();
+	});
+}
+
+test('hero: nothing is drawn outside the monitors, and moving them leaves no trace', async ({ page }) => {
+	await page.setViewportSize({ width: 1200, height: 700 });
+	await page.goto('/uk/');
+	await page.waitForTimeout(400);
+	const scene = page.locator('[data-scene]');
+	const fresh = await scene.screenshot();
+	// the monitors hidden: what changes is inside their outlines only
+	const boxes = await page.$$eval('[data-mon]', (els) => {
+		const s = document.querySelector('[data-scene]')!.getBoundingClientRect();
+		return els.map((e) => {
+			const r = e.getBoundingClientRect();
+			return { x: r.left - s.left, y: r.top - s.top, width: r.width, height: r.height };
+		});
+	});
+	const show = (v: string) => page.$$eval('[data-mon]', (els, v) => els.forEach((e) => ((e as HTMLElement).style.visibility = v)), v);
+	await show('hidden');
+	const empty = await scene.screenshot();
+	expect(await differ(page, fresh, empty, boxes), 'pixels drawn outside the monitors').toBe(0);
+	await show('');
+	// move them about, hover one, put them back: the scene is drawn as at the start
+	for (const id of ['m-arrangement', 'm-install', 'm-menu']) {
+		const pt = await freePoint(page, id);
+		if (pt) await drag(page, pt, 140, -30);
+	}
+	await page.mouse.move(600, 300);
+	await page.waitForTimeout(200);
+	await reset(page);
+	await page.mouse.move(5, 80);
+	await page.waitForTimeout(500);
+	expect(await differ(page, fresh, await scene.screenshot()), 'pixels that differ after moving and putting back').toBe(0);
 });
 
 test('hero: Enter on a frame picks the monitor up, arrows move it, Enter puts it down', async ({ page }) => {

@@ -54,24 +54,26 @@
 		background: var(--color-surface);
 		color: var(--color-text);
 		/* moves are instant: see .just-stuck */
-		transition:
-			opacity 0.2s,
-			box-shadow 0.16s;
+		transition: opacity 0.2s;
 	}
 	/* The whole monitor is the handle (scene.js): a grab cursor, and on hover its frame
-	   darkens and it lifts a little, as one about to be picked up. Its own controls keep
+	   darkens, and while it is moved it has an accent edge. Its own controls keep
 	   their usual cursor and never start a drag. */
 	:global(html.js) :global(.scene:not(.is-compact):not(.is-flat)) .mon {
 		cursor: grab;
 	}
 	:global(html.js) :global(.scene:not(.is-compact):not(.is-flat)) .mon:hover {
+		/* no shadow: on a turned monitor a shadow can leave trails in some browsers */
 		border-color: var(--color-control-border);
-		box-shadow: 0 10px 28px var(--color-panel-shadow);
+		outline: var(--stroke) solid var(--color-control-border);
 	}
 	.mon :global(:is(a, button, input, select, label, video, [role='tab'])) {
 		cursor: pointer;
 	}
+	/* code does not scroll inside a monitor (Copy takes the whole of it): a scrolling block
+	   on a turned monitor is a layer of its own, whose edges can show as stray lines */
 	.mon :global(pre) {
+		overflow: clip;
 		cursor: auto;
 	}
 	.portrait {
@@ -80,7 +82,7 @@
 	:global(.is-drag).mon {
 		cursor: grabbing;
 		transition: none;
-		box-shadow: 0 20px 44px var(--color-panel-shadow);
+		outline: 2px solid var(--color-accent);
 	}
 	.bar {
 		display: flex;
@@ -123,8 +125,7 @@
 		bottom: -1px;
 		width: 4px;
 		background: var(--color-seam);
-		opacity: 0;
-		transition: opacity 0.12s;
+		visibility: hidden;
 		pointer-events: none;
 	}
 	.mon::before {
@@ -135,18 +136,21 @@
 	}
 	:global(.seam-l).mon::before,
 	:global(.seam-r).mon::after {
-		opacity: 1;
+		visibility: visible;
 	}
 	:global(.just-stuck).mon {
 		transition:
 			transform 0.22s ease-out,
-			opacity 0.2s,
-			box-shadow 0.16s;
+			opacity 0.2s;
 		animation: stuck 0.32s ease-out;
 	}
 	@keyframes stuck {
+		from,
+		to {
+			outline: 3px solid transparent;
+		}
 		40% {
-			box-shadow: 0 0 0 3px var(--color-seam);
+			outline: 3px solid var(--color-seam);
 		}
 	}
 	/* Phone: a big label until the monitor is brought close. */

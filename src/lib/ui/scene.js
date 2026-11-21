@@ -18,8 +18,16 @@
 	const back = /** @type {HTMLButtonElement} */ (q('[data-back]'));
 	const { abs, max, min, sign, sin, cos, atan, round, PI } = Math;
 	const DEG = 180 / PI;
-	/** The gap between neighbours, degrees: they never touch, so they never cut into each other. */
-	const GAP = 1.2;
+	// Seen from the middle of the arc, a point at angle t is drawn at P * tan(t) across the
+	// screen whatever its distance: so two monitors whose edges are at angles a hair apart
+	// are drawn a hair apart, and never cut into each other. Glued neighbours keep that
+	// hairline, like the bezels of two monitors side by side; the layout at the start
+	// keeps a natural spacing.
+	/** The hairline between glued neighbours, px on the screen. */
+	const HAIR = 2;
+	/** The spacing of the layout at the start, px on the screen. */
+	const SPACING = 12;
+	const px = (/** @type {number} */ n) => atan(n / S.P) * DEG;
 
 	/** @typedef {import('./scene-types').Mon} Mon */
 	/** @typedef {import('./scene-types').State} State */
@@ -71,8 +79,8 @@
 	// Do two monitors share height? A monitor stands on its bottom edge at y: on the
 	// floor (0) or raised above it (below zero), never sunk into it.
 	const sameRow = (/** @type {Mon} */ m, /** @type {Mon} */ n) => m.y - m.h < n.y - 8 && n.y - n.h < m.y - 8;
-	/** The smallest distance between the centres of two neighbours. */
-	const span = (/** @type {Mon} */ m, /** @type {Mon} */ n) => m.a + n.a + GAP;
+	/** The distance between the centres of two glued neighbours, degrees. */
+	const span = (/** @type {Mon} */ m, /** @type {Mon} */ n) => m.a + n.a + px(HAIR);
 
 	/**
 	 * No overlap: a monitor that would overlap another in the same row is pushed to the
@@ -87,7 +95,7 @@
 			if (was * (m.th - n.th) < 0) m.th = n.th + sign(was) * span(m, n);
 		}
 		for (let pass = 0; pass < mons.length; pass++) {
-			const hit = mons.find((n) => n !== m && sameRow(m, n) && abs(m.th - n.th) < span(m, n) - 0.01);
+			const hit = mons.find((n) => n !== m && sameRow(m, n) && abs(m.th - n.th) < span(m, n) - 1e-4);
 			if (!hit) return;
 			const side = from === hit.th ? sign(m.th - hit.th) || 1 : sign(from - hit.th) || 1;
 			m.th = hit.th + side * span(m, hit);
@@ -162,7 +170,7 @@
 			const want = area / 2 - (left || S.compact ? 14 : 32);
 			const edge = (/** @type {number} */ s) => {
 				const R = S.P / s;
-				const th = 3 * atan(w / 2 / R) + GAP / DEG;
+				const th = 3 * atan(w / 2 / R) + atan(SPACING / S.P);
 				return (S.P * (R * sin(th) + (w / 2) * cos(th))) / (R * cos(th) - (w / 2) * sin(th));
 			};
 			// the edge grows with the scale (and runs off past a half turn): halve the way
@@ -219,7 +227,7 @@
 					let prev = mid;
 					for (const m of mons.filter((x) => sign(x.slot) === dir).sort((a, b) => abs(a.slot) - abs(b.slot))) {
 						// a wider gap before the side monitors, so they read as "more around you"
-						m.th = prev.th + dir * (span(prev, m) + (main(m) ? 0 : 1.5));
+						m.th = prev.th + dir * (span(prev, m) + px(SPACING) + (main(m) ? 0 : 1.5));
 						m.y = 0;
 						prev = m;
 					}
@@ -262,23 +270,33 @@
 	});
 	for (const m of mons) ro.observe(m.el);
 	// The hands: when the browser is idle, or at once on a pointer over the scene, a touch
-	// or keyboard focus. A press that came first is pressed again once they are there.
+	// or keyboard focus. A press or a key that came first is given again once they are there.
 	/** @type {Api} */
 	const api = { scene, world, live, back, mons, S, DEG, apply, setYaw, layout, resolve, span, say, redraw };
 	/** @type {Promise<void> | undefined} */
 	let hands;
 	/** @type {PointerEvent | undefined} */
 	let first;
+	/** @type {KeyboardEvent | undefined} */
+	let key;
 	const loadHands = () =>
 		(hands ??= import(/* @vite-ignore */ scene.dataset.hands ?? '').then((mod) => {
 			mod.init(api);
 			const e = first;
 			if (e?.target) e.target.dispatchEvent(new PointerEvent('pointerdown', e));
+			if (key?.target) key.target.dispatchEvent(new KeyboardEvent('keydown', key));
 			const a = document.activeElement;
 			if (a && world.contains(a)) a.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
 		}));
 	scene.addEventListener('pointerover', loadHands, { once: true });
 	scene.addEventListener('focusin', loadHands, { once: true });
+	scene.addEventListener('keydown', (e) => {
+		// only the keys the hands answer: Tab and the rest go on as usual
+		if (hands || !/^(Enter| |Escape|Arrow\w+)$/.test(e.key)) return void loadHands();
+		key = e;
+		e.preventDefault();
+		loadHands();
+	});
 	scene.addEventListener(
 		'pointerdown',
 		(e) => {

@@ -42,7 +42,7 @@ export function init(api) {
 			if (n === m || abs(m.y - n.y) > min(m.h, n.h) * 0.5) continue;
 			const d = m.th - n.th;
 			const gap = abs(d) - span(m, n);
-			if (gap < SNAP && gap > -0.01 && (!best || gap < best.gap)) {
+			if (gap < SNAP && gap > -1e-3 && (!best || gap < best.gap)) {
 				best = { n, gap, side: d < 0 ? -1 : 1, th: n.th + (d < 0 ? -1 : 1) * span(m, n) };
 			}
 		}
