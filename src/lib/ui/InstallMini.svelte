@@ -18,7 +18,7 @@
 
 <div class="chips" role="group" aria-label={m.install_your_system()} data-needs-js>
 	{#each systems as s (s.id)}
-		<button type="button" class="chip" data-os-chip={s.id} aria-pressed={s.id === first?.id}>{s.name}</button>
+		<button type="button" class="chip" data-os-chip={s.id} aria-pressed={s.id === first?.id} translate={s.own ? 'no' : undefined}>{s.name}</button>
 	{/each}
 </div>
 <CodeBlock code={first?.code ?? ''} compact {variants} />

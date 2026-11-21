@@ -63,11 +63,11 @@
 								{:else if p.mark === 'logo' && p.logo}
 									<img class="pmark" src={p.logo} alt="" width="28" height="28">
 								{:else if p.mark === 'logo'}
-									<span class="pmark slot" aria-hidden="true">logo</span>
+									<span class="pmark slot" aria-hidden="true"></span>
 								{:else}
-									<span class="pmark mono" aria-hidden="true">{p.mono}</span>
+									<span class="pmark mono" aria-hidden="true" translate="no">{p.mono}</span>
 								{/if}
-								<span>{p.name}</span>
+								<span translate="no">{p.name}</span>
 							</span>
 						</th>
 					{/each}

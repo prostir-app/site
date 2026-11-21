@@ -13,7 +13,7 @@
 	const systems = installSystems();
 </script>
 
-<OsTabs items={systems.map((s) => ({ id: s.id, label: s.name }))} {level} anchors initial={defaultSystem}>
+<OsTabs items={systems.map((s) => ({ id: s.id, label: s.name, own: s.own }))} {level} anchors initial={defaultSystem}>
 	{#each systems as s (s.id)}
 		<OsTab os={s.id}>
 			<p>{s.note}</p>

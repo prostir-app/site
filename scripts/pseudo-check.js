@@ -1,8 +1,8 @@
 // Check 4 of plans/site.md: in a build with the pseudo language (SITE_PSEUDO=1), every
 // interface text on a /xx/ page comes in ⟦brackets⟧. Text outside them was written in
 // the code instead of messages/, and the check fails with where it is.
-// Not checked: page content shown in English ([data-content]), code, the product name
-// (translate="no"), and parts marked as another language (lang="uk" in the language
+// Not checked: page content shown in English ([data-content], a page with no copy in
+// the language), code (also code kept in a template), names (translate="no"), and parts marked as another language (lang="uk" in the language
 // list).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const build = fileURLToPath(new URL('../build/', import.meta.url));
 const root = join(build, 'xx');
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-const SKIP = new Set(['code', 'pre', 'kbd', 'svg', 'samp']);
+const SKIP = new Set(['code', 'pre', 'kbd', 'svg', 'samp', 'template']);
 const ATTRS = ['aria-label', 'alt', 'title', 'placeholder', 'data-copied'];
 
 /** @param {string} dir @returns {string[]} */

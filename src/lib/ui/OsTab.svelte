@@ -7,12 +7,12 @@
 
 	const tabs = getContext<OsTabsContext>(OS_TABS);
 	if (!tabs) throw new Error('OsTab must be inside OsTabs');
-	const label = $derived(tabs.items().find((i) => i.id === os)?.label ?? os);
+	const item = $derived(tabs.items().find((i) => i.id === os));
 	const tag = $derived(`h${tabs.level()}`);
 </script>
 
 <div class="panel" id={tabs.panelId(os)} data-os={os}>
-	<svelte:element this={tag} class="heading">{label}</svelte:element>
+	<svelte:element this={tag} class="heading" translate={item?.own ? 'no' : undefined}>{item?.label ?? os}</svelte:element>
 	{@render children()}
 </div>
 

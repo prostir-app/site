@@ -7,9 +7,10 @@
 //   meta_status          "full" (checked to be complete) or "partial"
 //
 // SITE_PSEUDO=1 adds the pseudo language xx: every English string in brackets and
-// longer. It is never published; a page under /xx/ shows any text that is written in
-// the code instead of coming from messages (scripts/pseudo-check.js).
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// longer, the pages too (content/xx/, a copy of English that scripts/markdown.js puts in
+// brackets). It is never published; a page under /xx/ shows any text that is written
+// in the code instead of coming from messages or content (scripts/pseudo-check.js).
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 export const BASE = 'en';
 export const PSEUDO = 'xx';
@@ -26,10 +27,10 @@ const ACCENT = /** @type {Record<string, string>} */ (
 	Object.fromEntries([...'aceinorsuyACEINORSUY'].map((c, i) => [c, [...'áçéîñöŕšüýÁÇÉÎÑÖŔŠÜÝ'][i]]))
 );
 
-/** Pseudo text: placeholders like {count} and the name Prostir stay as they are. @param {string} text */
+/** Pseudo text: placeholders like {count} or %os% and the name Prostir stay as they are. @param {string} text */
 export function pseudo(text) {
-	const parts = text.split(/(\{[^}]*\}|\bProstir\b)/);
-	const kept = (/** @type {string} */ p) => p.startsWith('{') || p === 'Prostir';
+	const parts = text.split(/(\{[^}]*\}|%[a-z]+%|\bProstir\b)/);
+	const kept = (/** @type {string} */ p) => p.startsWith('{') || /^%[a-z]+%$/.test(p) || p === 'Prostir';
 	const body = parts.map((p) => (kept(p) ? p : [...p].map((c) => ACCENT[c] ?? c).join(''))).join('');
 	const plain = parts.filter((p) => !kept(p)).join('');
 	return `⟦${body}${'~'.repeat(Math.ceil(plain.length * 0.3))}⟧`;
@@ -72,8 +73,12 @@ export function listLocales() {
 
 /** Writes (or removes) xx.json, checks every file and writes project.inlang/settings.json. */
 export function prepareLocales() {
-	if (process.env.SITE_PSEUDO === '1') writePseudo();
-	else rmSync(new URL(`${PSEUDO}.json`, dir), { force: true });
+	const pseudoPages = new URL(`../content/${PSEUDO}/`, import.meta.url);
+	rmSync(pseudoPages, { recursive: true, force: true });
+	if (process.env.SITE_PSEUDO === '1') {
+		writePseudo();
+		cpSync(new URL(`../content/${BASE}/`, import.meta.url), pseudoPages, { recursive: true });
+	} else rmSync(new URL(`${PSEUDO}.json`, dir), { force: true });
 
 	const locales = listLocales();
 	const problems = [];

@@ -111,7 +111,7 @@
 
 	<EntryGrid>
 		<EntryCard id="entry-install" title={h.install_entry.title} text={h.install_entry.text} icon="install" span={7} cap={['Prostir-2', '2560 × 1440']}>
-			<LinkChips label={h.install_entry.systems_label} items={installSystems().map((s) => ({ label: s.name, href: href(`/install/#${s.id}`) }))} />
+			<LinkChips label={h.install_entry.systems_label} items={installSystems().map((s) => ({ label: s.name, own: s.own, href: href(`/install/#${s.id}`) }))} />
 			<Button href={href('/install/')}>{h.install_entry.go}</Button>
 		</EntryCard>
 		<EntryCard id="entry-help" title={h.help_entry.title} text={h.help_entry.text} icon="help" span={5} cap={['Prostir-4', '1440 × 2560']}>

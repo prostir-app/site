@@ -14,6 +14,8 @@
 		/** As in the address: arch, fedora, debian-ubuntu. */
 		id: string;
 		label: string;
+		/** The label is a system's own name, the same in every language. */
+		own?: boolean;
 	}
 	export interface OsTabsContext {
 		/** The id of a system's panel. */
@@ -55,7 +57,8 @@
 				id="{uid}-tab-{item.id}"
 				aria-controls={panelId(item.id)}
 				aria-selected={i === 0}
-				tabindex={i === 0 ? 0 : -1}>{item.label}</button
+				tabindex={i === 0 ? 0 : -1}
+				translate={item.own ? 'no' : undefined}>{item.label}</button
 			>
 		{/each}
 	</div>

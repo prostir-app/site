@@ -7,14 +7,14 @@
 	import { planned } from '#lib/site/data.ts';
 
 	const items = [
-		...planned().map((x) => [x.name, x.label]),
-		[m.plan_multi(), m.plan_state_planned()]
+		...planned().map((x) => [x.name, x.label, x.own] as const),
+		[m.plan_multi(), m.plan_state_planned(), false] as const
 	];
 </script>
 
 <ul class="plans">
-	{#each items as [name, state] (name)}
-		<li><span>{name}</span><span class="state">{state}</span></li>
+	{#each items as [name, state, own] (name)}
+		<li><span translate={own ? 'no' : undefined}>{name}</span><span class="state">{state}</span></li>
 	{/each}
 </ul>
 

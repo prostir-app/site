@@ -45,7 +45,7 @@
 				{#each families as f (f.id)}
 					<tr>
 						<th scope="row">
-							<span>{f.name}</span>
+							<span translate={f.own ? 'no' : undefined}>{f.name}</span>
 							{#if f.platform || f.models.length}
 								<span class="note" translate="no">{[f.platform, list(f.models)].filter(Boolean).join(': ')}</span>
 							{/if}

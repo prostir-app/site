@@ -1,11 +1,11 @@
 <!-- A row of short links shaped as chips: direct ways to one place each (a system's install tab). -->
 <script lang="ts">
-	let { label, items }: { label: string; items: readonly { label: string; href: string }[] } = $props();
+	let { label, items }: { label: string; items: readonly { label: string; href: string; own?: boolean }[] } = $props();
 </script>
 
 <ul class="chips" aria-label={label}>
 	{#each items as item (item.href)}
-		<li><a href={item.href}>{item.label}</a></li>
+		<li><a href={item.href} translate={item.own ? 'no' : undefined}>{item.label}</a></li>
 	{/each}
 </ul>
 

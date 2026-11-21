@@ -8,8 +8,12 @@
 //  - Fenced code becomes the UI kit's CodeBlock (coloured at build time, Copy).
 //  - The UI kit's content components are in scope in every page (no imports to write);
 //    content may use only those (src/lib/ui/content.ts).
+//  - The pseudo language (content/xx/, a copy of English made by prepare.js with
+//    SITE_PSEUDO=1) gets every text and front matter string in brackets, so the pseudo
+//    check sees any word of a page that does not come from its content or messages.
 import { readFileSync } from 'node:fs';
 import { mdsvex } from 'mdsvex';
+import { PSEUDO, pseudo } from './locales.js';
 
 /** @typedef {{ type: string, value?: string, depth?: number, lang?: string, children?: Node[], data?: Record<string, unknown> }} Node */
 
@@ -38,6 +42,42 @@ const slug = (/** @type {string} */ s) =>
 		.normalize('NFKD')
 		.replace(/[^\p{L}\p{N}]+/gu, '-')
 		.replace(/^-|-$/g, '');
+
+/** Front matter values that are not words: addresses, names of icons, kinds. */
+const NOT_TEXT = new Set(['icon', 'path', 'href', 'kind', 'section', 'cap', 'version', 'answers', 'id', 'src', 'image', 'poster', 'os', 'order', 'toc']);
+
+function remarkPseudo() {
+	/** @param {Node} tree @param {{ path?: string, filename?: string, data: Record<string, any> }} file */
+	return (tree, file) => {
+		if (localeOf(file.filename ?? file.path) !== PSEUDO) return;
+		/** @param {Node} node @param {boolean} heading */
+		const walk = (node, heading) => {
+			if (node.type === 'text' && node.value?.trim()) {
+				// a heading's {#id} stays as written: the anchors are the same in every language
+				const id = heading ? /\s*\{#[\w-]+\}\s*$/.exec(node.value) : null;
+				const words = id ? node.value.slice(0, id.index) : node.value;
+				const lead = /^\s*/.exec(words)?.[0] ?? '';
+				const tail = /\s*$/.exec(words)?.[0] ?? '';
+				node.value = `${lead}${pseudo(words.trim())}${tail}${id ? id[0] : ''}`;
+			}
+			// words inside a tag written in the Markdown (<Note>...</Note> on one line)
+			if (node.type === 'html' && node.value)
+				node.value = node.value.replace(/>(\s*)([^<>{}]*\p{L}[^<>{}]*?)(\s*)</gu, (_, a, words, b) => `>${a}${pseudo(words)}${b}<`);
+			for (const child of node.children ?? []) walk(child, heading || node.type === 'heading');
+		};
+		walk(tree, false);
+		/** @param {unknown} v @returns {unknown} */
+		const map = (v) =>
+			typeof v === 'string'
+				? pseudo(v)
+				: Array.isArray(v)
+					? v.map(map)
+					: v && typeof v === 'object'
+						? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, NOT_TEXT.has(k) ? x : map(x)]))
+						: v;
+		file.data.fm = map(file.data.fm ?? {});
+	};
+}
 
 function remarkHeadings() {
 	/** @param {Node} tree @param {{ path?: string, filename?: string, data: Record<string, any> }} file */
@@ -153,7 +193,7 @@ export function markdown() {
 		mdsvex({
 			extensions: ['.md'],
 			smartypants: false, // keep the text as written: no automatic dashes or quotes
-			remarkPlugins: [remarkHeadings],
+			remarkPlugins: [remarkPseudo, remarkHeadings],
 			rehypePlugins: [rehypeTables],
 			highlight: { highlighter }
 		}),

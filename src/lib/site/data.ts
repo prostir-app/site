@@ -35,6 +35,8 @@ export type SupportState = 'works' | 'planned' | 'later' | 'tested-author' | 'un
 export interface SupportEntry {
 	id: string;
 	name: string;
+	/** The name is the product's own (KDE Plasma, Pico), the same in every language. */
+	own: boolean;
 	state: SupportState;
 	/** The state in words, with its version. */
 	label: string;
@@ -57,12 +59,13 @@ function label(state: SupportState, version?: string): string {
 	return msg(`support_state_${state.replace('-', '_')}`, { version: version ?? '' });
 }
 
-function entry(x: { id: string; name: string; state: string; version?: string; note?: string }): SupportEntry {
+function entry(x: { id: string; name: string; own?: boolean; state: string; version?: string; note?: string }): SupportEntry {
 	const state = x.state as SupportState;
 	if (!(state in LEVEL)) throw new Error(`support.json: ${x.id} has an unknown state "${x.state}"`);
 	return {
 		id: x.id,
 		name: x.name,
+		own: x.own ?? true,
 		state,
 		label: label(state, x.version),
 		...(x.note ? { note: msg(x.note) } : {}),
@@ -84,7 +87,7 @@ export interface HeadsetFamily extends SupportEntry {
 /** Headsets by family: what matters is the system and its OpenXR runtime, not the model. */
 export const headsetFamilies = (): HeadsetFamily[] =>
 	support.headsets.map((h) => ({
-		...entry({ ...h, name: 'nameKey' in h && h.nameKey ? msg(h.nameKey) : (h.name ?? h.id) }),
+		...entry({ ...h, name: 'nameKey' in h && h.nameKey ? msg(h.nameKey) : (h.name ?? h.id), own: !('nameKey' in h && h.nameKey) }),
 		...('platform' in h && h.platform ? { platform: h.platform } : {}),
 		models: h.models,
 		tested: h.tested
@@ -120,6 +123,8 @@ export function fillData(text: string): string {
 export interface InstallSystem {
 	id: string;
 	name: string;
+	/** The name is the system's own (Fedora), not words from messages ("Archive"). */
+	own: boolean;
 	note: string;
 	code: string;
 }
@@ -128,6 +133,7 @@ export const installSystems = (): InstallSystem[] =>
 	install.systems.map((s) => ({
 		id: s.id,
 		name: 'nameKey' in s && s.nameKey ? msg(s.nameKey) : (s.name ?? s.id),
+		own: !('nameKey' in s && s.nameKey),
 		note: msg(s.note),
 		code: s.code
 	}));

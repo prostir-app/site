@@ -43,7 +43,7 @@
 			<h3>{m.nav_install()}</h3>
 			<ul>
 				<li><a href={href('/install/')}>{m.install_page()}</a></li>
-				{#each systems as s (s.id)}<li><a href={href(`/install/#${s.id}`)} translate="no">{s.name}</a></li>{/each}
+				{#each systems as s (s.id)}<li><a href={href(`/install/#${s.id}`)} translate={s.own ? 'no' : undefined}>{s.name}</a></li>{/each}
 				<li><a href={href('/install/#headset')}>{m.install_headset()}</a></li>
 			</ul>
 		</section>
