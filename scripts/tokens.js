@@ -43,7 +43,8 @@ const lines = [
 	'   src/lib/ui/tokens/web.toml. Do not edit: change those files. */',
 	':root {'
 ];
-lines.push(`\t--font-sans: "${themes.type.font}", system-ui, sans-serif;`);
+// The window uses Noto Sans; the site has its own reading face (web.toml [font]).
+lines.push(`\t--font-sans: "${web.font?.sans ?? themes.type.font}", system-ui, sans-serif;`);
 lines.push(`\t--font-mono: "${web.font?.mono ?? 'Noto Sans Mono'}", ui-monospace, monospace;`);
 for (const key of ['radius_small', 'radius', 'radius_large']) {
 	lines.push(`\t--${kebab(key)}: ${num(size(themes.shape, key))}px;`);
@@ -53,13 +54,31 @@ lines.push(`\t--focus-width: ${num(size(themes.shape, 'focus_width'))}px;`);
 for (const [key, ms] of Object.entries(themes.motion)) {
 	lines.push(`\t--motion-${kebab(key.replace(/_ms$/, ''))}: ${num(ms)}ms;`);
 }
-for (const group of ['space', 'text', 'line', 'width']) {
+for (const group of ['space', 'text', 'line', 'width', 'weight']) {
 	for (const [key, v] of Object.entries(web[group] ?? {})) {
 		const value = group === 'space' ? `${num(v)}rem` : webValue(v);
 		lines.push(`\t--${group}-${kebab(key)}: ${value};`);
 	}
 }
 lines.push('}', '');
+// The larger spacing steps come down on narrow screens.
+if (web.space_narrow && web.width?.narrow) {
+	const narrow = parseFloat(String(web.width.narrow));
+	lines.push(`@media (max-width: ${num(narrow - 0.0625)}rem) {`, '\t:root {');
+	for (const [key, v] of Object.entries(web.space_narrow)) lines.push(`\t\t--space-${key}: ${num(v)}rem;`);
+	lines.push('\t}', '}', '');
+}
+
+/** The site's own colours for a scheme (web.toml [light] or [dark]), checked like the themes'. */
+function webColours(/** @type {'light' | 'dark'} */ scheme) {
+	const table = /** @type {Record<string, unknown>} */ (web[scheme] ?? {});
+	for (const [key, value] of Object.entries(table)) {
+		if (typeof value !== 'string' || !/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(value)) {
+			throw new Error(`web.toml: [${scheme}] ${key} is not #RRGGBB or #RRGGBBAA`);
+		}
+	}
+	return /** @type {Record<string, string>} */ (table);
+}
 
 /** @param {string} selector @param {'light' | 'dark'} scheme @param {Record<string, string>} colours */
 function block(selector, scheme, colours, indent = '') {
@@ -76,10 +95,12 @@ for (const id of PALETTES) {
 	if (!p) throw new Error(`no palette ${id}`);
 	const root = id === PALETTES[0] ? ':root' : `:root[data-palette="${id}"]`;
 	lines.push(`/* ${p.name} */`);
-	lines.push(block(`${root},\n[data-scheme="${id}-light"]`, 'light', p.light));
-	lines.push(block(`${root}[data-theme="dark"],\n[data-scheme="${id}-dark"]`, 'dark', p.dark));
+	const light = { ...p.light, ...webColours('light') };
+	const dark = { ...p.dark, ...webColours('dark') };
+	lines.push(block(`${root},\n[data-scheme="${id}-light"]`, 'light', light));
+	lines.push(block(`${root}[data-theme="dark"],\n[data-scheme="${id}-dark"]`, 'dark', dark));
 	lines.push('@media (prefers-color-scheme: dark) {');
-	lines.push(block(`\t${root}:not([data-theme="light"])`, 'dark', p.dark, '').replace(/\n\t/g, '\n\t\t').replace(/\n}$/, '\n\t}'));
+	lines.push(block(`\t${root}:not([data-theme="light"])`, 'dark', dark, '').replace(/\n\t/g, '\n\t\t').replace(/\n}$/, '\n\t}'));
 	lines.push('}', '');
 }
 

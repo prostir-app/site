@@ -1,0 +1,32 @@
+{
+	"_about": "How to install Prostir on the PC, per system: the tabs of the install page, the system chips of the home page and the site map read this. The id is the address anchor (/install/#fedora). A name in messages (nameKey) is translated; otherwise the name is the system's own. The words above each command are in messages (note). Source: README.md, Install.",
+	"default": "fedora",
+	"systems": [
+		{ "id": "arch", "name": "Arch", "note": "install_note_arch", "code": "yay -S prostir-bin" },
+		{
+			"id": "fedora",
+			"name": "Fedora",
+			"note": "install_note_fedora",
+			"code": "sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:iShawyha:prostir/Fedora_45/home:iShawyha:prostir.repo\nsudo dnf install prostir"
+		},
+		{
+			"id": "opensuse",
+			"name": "openSUSE",
+			"note": "install_note_opensuse",
+			"code": "sudo zypper addrepo --refresh https://download.opensuse.org/repositories/home:iShawyha:prostir/openSUSE_Tumbleweed/home:iShawyha:prostir.repo\nsudo zypper refresh\nsudo zypper install prostir"
+		},
+		{
+			"id": "debian",
+			"name": "Debian, Ubuntu",
+			"note": "install_note_debian",
+			"code": "repo=https://download.opensuse.org/repositories/home:/iShawyha:/prostir/Debian_13\nsudo mkdir -p /etc/apt/keyrings\ncurl -fsSL \"$repo/Release.key\" | sudo tee /etc/apt/keyrings/prostir.asc > /dev/null\necho \"deb [signed-by=/etc/apt/keyrings/prostir.asc] $repo/ /\" | sudo tee /etc/apt/sources.list.d/prostir.list\nsudo apt update && sudo apt install prostir"
+		},
+		{ "id": "nix", "name": "Nix", "note": "install_note_nix", "code": "nix run github:OlexiyOdarchuk/prostir\nnix profile install github:OlexiyOdarchuk/prostir" },
+		{
+			"id": "tarball",
+			"nameKey": "install_tarball",
+			"note": "install_note_tarball",
+			"code": "sha256sum -c --ignore-missing SHA256SUMS\ntar xf prostir-*-x86_64-linux.tar.gz && cd prostir-*/\n./install.sh"
+		}
+	]
+}

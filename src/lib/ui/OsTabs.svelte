@@ -16,7 +16,8 @@
 		label: string;
 	}
 	export interface OsTabsContext {
-		uid: string;
+		/** The id of a system's panel. */
+		panelId: (os: string) => string;
 		items: () => OsItem[];
 		level: () => 2 | 3 | 4;
 	}
@@ -31,23 +32,28 @@
 		items: OsItem[];
 		/** Heading level of each system when the tabs are not active. */
 		level?: 2 | 3 | 4;
+		/** Panels take the bare system id, so /install/#fedora is a real anchor. One group per page. */
+		anchors?: boolean;
+		/** The system shown until the visitor picks one. */
+		initial?: string;
 		children: Snippet;
 	}
 
-	let { items, level = 3, children }: Props = $props();
+	let { items, level = 3, anchors = false, initial, children }: Props = $props();
 	const uid = $props.id();
+	const panelId = (os: string) => (anchors ? os : `${uid}-${os}`);
 
-	setContext<OsTabsContext>(OS_TABS, { uid, items: () => items, level: () => level });
+	setContext<OsTabsContext>(OS_TABS, { panelId, items: () => items, level: () => level });
 </script>
 
-<div class="os-tabs" data-os-tabs>
+<div class="os-tabs" data-os-tabs data-initial={initial}>
 	<div class="list" role="tablist" aria-label={m.os_tabs_label()} hidden>
 		{#each items as item, i (item.id)}
 			<button
 				type="button"
 				role="tab"
 				id="{uid}-tab-{item.id}"
-				aria-controls="{uid}-{item.id}"
+				aria-controls={panelId(item.id)}
 				aria-selected={i === 0}
 				tabindex={i === 0 ? 0 : -1}>{item.label}</button
 			>
@@ -58,17 +64,16 @@
 
 <style>
 	.os-tabs {
-		margin-block: var(--space-l);
+		margin-block: var(--space-4);
 	}
 	/* One row. When the systems do not fit, the row scrolls sideways and the cut edge of
 	   the next tab shows there is more. The padding keeps the focus ring inside the box
 	   that scrolls. */
 	.list {
 		display: flex;
-		gap: var(--space-xs);
-		margin: calc(-1 * var(--space-2xs));
-		margin-block-end: var(--space-xs);
-		padding: var(--space-2xs);
+		gap: 0.375rem;
+		margin: 0 -2px var(--space-2);
+		padding: 2px 2px var(--space-2);
 		overflow-x: auto;
 		overscroll-behavior-inline: contain;
 		scrollbar-width: thin;
@@ -79,19 +84,19 @@
 	[role='tab'] {
 		flex: none;
 		white-space: nowrap;
-		min-height: 2.5rem;
-		padding: var(--space-2xs) var(--space-m);
-		border: var(--stroke) solid var(--color-control-border);
-		border-radius: 999px;
+		min-height: 2.75rem;
+		padding: 0 var(--space-4);
+		border: var(--stroke) solid var(--color-border);
+		border-radius: var(--radius);
 		background: var(--color-surface);
 		color: var(--color-text);
 		font: inherit;
-		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
 		cursor: pointer;
 		transition: background-color var(--motion-hover);
 	}
 	[role='tab']:hover {
-		background: var(--color-control-hover);
+		background: var(--color-control);
 	}
 	[role='tab'][aria-selected='true'] {
 		background: var(--color-accent);

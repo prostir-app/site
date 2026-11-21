@@ -18,6 +18,7 @@ const highlighter = createHighlighterCoreSync({
 });
 
 const VAR = /var\(--shiki-(?:token-)?([a-z-]+)/;
+const STYLED = new Set(['comment', 'keyword', 'function']);
 
 /** Turns Shiki's inline colours into classes like `t-keyword`, and marks shell prompts. */
 function classes(lang: CodeLang, lines: string[]): ShikiTransformer {
@@ -35,12 +36,17 @@ function classes(lang: CodeLang, lines: string[]): ShikiTransformer {
 			const prompt = lang === 'sh' && !continued && text.trim() !== '' && !text.trimStart().startsWith('#');
 			continued = lang === 'sh' && text.trimEnd().endsWith('\\');
 			node.properties.class = prompt ? 'line cmd' : 'line';
+			// Plain words need no element of their own: fewer nodes, a lighter page.
+			node.children = node.children.flatMap((c) =>
+				c.type === 'element' && c.tagName === 'span' && !c.properties.class ? c.children : [c]
+			);
 		},
 		span(node) {
 			const style = String(node.properties.style ?? '');
 			delete node.properties.style;
 			const m = VAR.exec(style);
-			if (m && m[1] !== 'foreground') node.properties.class = `t-${m[1]}`;
+			// Only the kinds CodeBlock colours get a class; the rest is plain text.
+			if (m?.[1] && STYLED.has(m[1])) node.properties.class = `t-${m[1]}`;
 		}
 	};
 }

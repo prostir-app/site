@@ -33,20 +33,22 @@ for (const path of PAGES) {
 		});
 	}
 
-	// axe itself needs scripts, so here only enhance.js is kept from loading.
+	// axe itself needs scripts, so here the page's scripts are kept from loading and the
+	// page is put in its no-script state.
 	test(`axe without the script: ${path}`, async ({ page }) => {
-		await page.route(/\/enhance\.[\w-]+\.js$/, (route) => route.abort());
+		await page.route(/\/(enhance|scene|sky)\.[\w-]+\.js$/, (route) => route.abort());
 		await page.goto(path);
-		await expect(page.locator('[data-theme-choice]')).toBeHidden();
+		await page.evaluate(() => document.documentElement.classList.remove('js'));
+		await expect(page.locator('[data-theme-toggle]')).toBeHidden();
 		expect(await axe(page)).toEqual([]);
 	});
 
 	test(`structure: ${path}`, async ({ page }) => {
 		await page.goto(path);
 		await expect(page.locator('h1')).toHaveCount(1);
-		await expect(page.locator('header')).toHaveCount(1);
+		await expect(page.getByRole('banner')).toHaveCount(1);
 		await expect(page.locator('main#main')).toHaveCount(1);
-		await expect(page.locator('footer')).toHaveCount(1);
+		await expect(page.getByRole('contentinfo')).toHaveCount(1);
 		// Tables: a caption each, a scope on every header cell.
 		for (const table of await page.locator('table').all()) {
 			await expect(table.locator('caption')).toHaveCount(1);
@@ -74,10 +76,14 @@ for (const path of PAGES) {
 				if (!el || el === document.body) return null;
 				const drawn = (s: CSSStyleDeclaration) => s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0;
 				const next = el.nextElementSibling;
+				// A card rings the whole card (focus-within) instead of its link.
+				const ancestors: Element[] = [];
+				for (let a = el.parentElement; a && ancestors.length < 4; a = a.parentElement) ancestors.push(a);
 				const visible =
 					drawn(getComputedStyle(el)) ||
 					drawn(getComputedStyle(el, '::after')) ||
-					(next !== null && drawn(getComputedStyle(next)));
+					(next !== null && drawn(getComputedStyle(next))) ||
+					ancestors.some((a) => drawn(getComputedStyle(a)));
 				return { key: el.outerHTML.slice(0, 120), visible };
 			});
 			if (!info || seen.has(info.key)) break;
@@ -211,12 +217,13 @@ test.describe('components', () => {
 
 	test('theme and palette are chosen with the keyboard and remembered', async ({ page }) => {
 		await page.goto(KIT);
-		const system = page.locator('input[name="theme"][value="system"]');
-		await expect(system).toBeChecked();
-		await system.focus();
-		await page.keyboard.press('ArrowRight');
+		const toggle = page.locator('[data-theme-toggle]');
+		await expect(toggle).toHaveAttribute('aria-label', /: As in the system$/);
+		await toggle.focus();
+		await page.keyboard.press('Enter');
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-		await page.keyboard.press('ArrowRight');
+		await expect(toggle).toHaveAttribute('aria-label', /: Light$/);
+		await page.keyboard.press('Enter');
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
 		await page.locator('input[name="palette"][value="ink"]').focus();
@@ -226,7 +233,10 @@ test.describe('components', () => {
 		await page.reload();
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 		await expect(page.locator('html')).toHaveAttribute('data-palette', 'graphite');
-		await expect(page.locator('input[name="theme"][value="dark"]')).toBeChecked();
+		await expect(page.locator('input[name="palette"][value="graphite"]')).toBeChecked();
 		expect(await axe(page)).toEqual([]);
+
+		await toggle.click();
+		await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
 	});
 });

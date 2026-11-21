@@ -1,0 +1,26 @@
+{
+	"_about": "The comparison table. DRAFT: the cells come from research dated 2026-11-19 (plans/research-competitors-2026-11.md) and must be checked, with a source each, before publishing (plans/site.md 8.5); fill marks a cell not checked at all. Values: yes, partial, no, unknown (no reliable data), fill. Row names and notes are in messages (compare_row_<id>, compare_note_<key>). Marks: own (Prostir's icon), mono (a monogram: the brand asks for written consent to use its logo), logo (the brand rules allow it; a dashed slot until the file is added).",
+	"draft": true,
+	"products": [
+		{ "id": "prostir", "name": "Prostir", "mark": "own" },
+		{ "id": "immersed", "name": "Immersed", "mark": "mono", "mono": "Im" },
+		{ "id": "vd", "name": "Virtual Desktop", "mark": "logo", "mono": "VD" },
+		{ "id": "meta", "name": "Meta Virtual Display", "mark": "mono", "mono": "MV" },
+		{ "id": "wayvr", "name": "WayVR", "mark": "logo", "mono": "Wv" }
+	],
+	"rows": [
+		{ "id": "kde", "top": true, "cells": ["yes", ["partial", "existing_screens"], "no", "no", ["partial", "existing_screens"]] },
+		{ "id": "hyprland", "top": true, "cells": ["yes", "fill", "no", "no", ["partial", "existing_screens"]] },
+		{ "id": "mic", "top": true, "cells": ["yes", "no", "yes", ["yes", "on_windows"], "fill"] },
+		{ "id": "account", "top": true, "cells": ["yes", "no", ["partial", "store_account"], "no", "yes"] },
+		{ "id": "free", "top": true, "cells": ["yes", ["partial", "paid_tier"], ["no", "paid"], "yes", "yes"] },
+		{ "id": "open", "top": true, "cells": [["yes", "gpl3"], "no", "no", "no", ["yes", "gpl3"]] },
+		{ "id": "multi", "cells": ["yes", "yes", "yes", "yes", "yes"] },
+		{ "id": "windows", "cells": ["yes", "no", "no", "no", ["yes", "own_compositor"]] },
+		{ "id": "sound", "cells": ["yes", "yes", "yes", "unknown", "fill"] },
+		{ "id": "novr", "cells": ["yes", "yes", "yes", "yes", ["no", "needs_runtime"]] },
+		{ "id": "cable", "cells": [["partial", "developer_mode"], ["partial", "beta_developer_mode"], ["partial", "beta"], "no", "fill"] },
+		{ "id": "winmac", "cells": ["no", "yes", "yes", "yes", "no"] },
+		{ "id": "store", "cells": ["no", "yes", "yes", ["yes", "built_in"], "no"] }
+	]
+}

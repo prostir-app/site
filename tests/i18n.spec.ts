@@ -26,9 +26,10 @@ for (const path of PAGES) {
 		const locale = localeOf(path);
 		expect(page).toContain(`<html lang="${locale}" dir="ltr">`);
 
-		// The language list leads to this page in every language.
-		const list = all(page, /<a href="([^"]+)" hreflang="([^"]+)" lang="[^"]+"/g);
-		expect(list.map((m) => m[2]).sort()).toEqual([...LOCALES].sort());
+		// The language links lead to this page in every other language.
+		const list = all(page, /<a[^>]* href="([^"]+)" hreflang="([^"]+)" lang="[^"]+"/g);
+		const langs = new Set(list.map((m) => m[2]));
+		for (const l of LOCALES.filter((l) => l !== locale)) expect(langs.has(l), `${l} from ${path}`).toBe(true);
 		for (const [, href] of list) expect(exists(href ?? ''), `${href} from ${path}`).toBe(true);
 
 		const fallback = page.includes(' data-content');

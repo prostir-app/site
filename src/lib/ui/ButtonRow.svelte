@@ -11,7 +11,6 @@
 	.row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-s);
-		margin-block: var(--space-l);
+		gap: var(--space-3);
 	}
 </style>

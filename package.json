@@ -12,7 +12,7 @@
   "scripts": {
     "prepare:site": "node scripts/prepare.js",
     "dev": "node scripts/prepare.js && vite dev",
-    "build": "node scripts/prepare.js && vite build && node scripts/postbuild.js",
+    "build": "node scripts/prepare.js && vite build && node scripts/postbuild.js && node scripts/search.js",
     "preview": "vite preview",
     "check": "node scripts/prepare.js && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "check:contrast": "node scripts/contrast.js",
@@ -21,7 +21,9 @@
     "check:budget": "node scripts/budget.js",
     "check:lighthouse": "lhci autorun",
     "check:translations": "node scripts/translations.js",
-    "check:pseudo": "node scripts/pseudo-check.js"
+    "check:pseudo": "node scripts/pseudo-check.js",
+    "check:links": "node scripts/links.js",
+    "serve": "node scripts/serve.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -34,6 +36,8 @@
     "@sveltejs/vite-plugin-svelte": "7.3.1",
     "@types/node": "22.20.5",
     "html-validate": "11.19.0",
+    "mdsvex": "0.12.8",
+    "pagefind": "1.6.0",
     "shiki": "4.6.0",
     "smol-toml": "1.9.1",
     "svelte": "5.57.3",

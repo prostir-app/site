@@ -1,11 +1,12 @@
 <!--
-	The frame of every page: head tags, skip link, header, main, footer, and the one
-	script (enhance.js), which pages do not need in order to work.
+	The frame of every page: head tags, skip link, header, main, footer, the phone's bottom
+	bar, the site map and search dialogs, and the scripts (enhance.js everywhere; scene.js
+	on a page with the hero scene). Every page works without them.
 
-	Languages: the page's own entry in src/lib/site/pages.ts says which languages it
-	exists in. In any other language the page shows its English text (marked lang="en")
-	with the interface of that language and a notice on top; its canonical address is
-	the English one and no hreflang points to it.
+	Languages: the page's entry in src/lib/site/pages.ts says which languages it exists in.
+	In any other the page shows its English text (marked lang="en") under a notice, with
+	the interface of that language; its canonical address is the English one, no hreflang
+	points to it, and search does not index it.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -13,25 +14,37 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { baseLocale, deLocalizeUrl, getLocale } from '#lib/paraglide/runtime.js';
 	import { addressIn, findPage, pageLocales, publishedLocales, PSEUDO_LOCALE } from '#lib/site/pages.ts';
+	import { installSystems, compareProducts } from '#lib/site/data.ts';
+	import type { SectionKey } from '#lib/site/nav.ts';
 	import enhanceUrl from './enhance.js?url';
-	import fontUrl from './fonts/noto-sans-latin-400-normal.woff2?url';
+	import sceneUrl from './scene.js?url';
+	import fontUrl from './fonts/commissioner-latin-wght-normal.woff2?url';
+	import fontCyrUrl from './fonts/commissioner-cyrillic-wght-normal.woff2?url';
+	import monoUrl from './fonts/noto-sans-mono-latin-400-normal.woff2?url';
 	import SkipLink from './SkipLink.svelte';
 	import Header from './Header.svelte';
 	import Footer from './Footer.svelte';
+	import BottomBar from './BottomBar.svelte';
+	import PageMap from './PageMap.svelte';
+	import SearchDialog from './SearchDialog.svelte';
 	import Callout from './Callout.svelte';
 	import './global.css';
 
 	interface Props {
-		/** The page name; the window title becomes "name · Prostir". */
+		/** The window title; "Prostir" is added unless the title has it. */
 		title: string;
 		/** 70 to 160 characters, for search results and link previews. */
 		description: string;
+		/** The section of the header this page belongs to. */
+		current?: SectionKey | 'home';
+		/** The page has the hero scene (loads scene.js). */
+		scene?: boolean;
 		children: Snippet;
 	}
 
-	let { title, description, children }: Props = $props();
+	let { title, description, current, scene = false, children }: Props = $props();
 
-	const TRANSLATE = 'https://github.com/OlexiyOdarchuk/prostir/tree/main/site/messages';
+	const TRANSLATE = 'https://github.com/OlexiyOdarchuk/prostir/tree/main/site';
 
 	const locale = getLocale();
 	const path = $derived(deLocalizeUrl(page.url).pathname);
@@ -39,9 +52,14 @@
 	const available = $derived(pageLocales(entry));
 	const fallback = $derived(!available.includes(locale));
 	const indexed = $derived(__SITE_PUBLISH__ && entry.index && !fallback && locale !== PSEUDO_LOCALE);
+	const searchable = $derived(entry.index && !fallback && locale !== PSEUDO_LOCALE);
 	const alternates = $derived(fallback || !entry.index ? [] : available.filter((l) => publishedLocales().includes(l)));
 	const canonical = $derived(addressIn(path, fallback ? baseLocale : locale));
-	const fullTitle = $derived(title === 'Prostir' ? title : `${title} · Prostir`);
+	const fullTitle = $derived(title.includes('Prostir') ? title : `${title}: Prostir`);
+	// The fonts the first screen draws with, fetched at once, so the page is laid out once
+	// instead of again when each font arrives. A page in a Cyrillic language needs both
+	// scripts (names like Prostir and Wi-Fi are Latin).
+	const fonts = [...(locale === 'uk' ? [fontCyrUrl] : []), fontUrl, monoUrl];
 </script>
 
 <svelte:head>
@@ -57,17 +75,22 @@
 	{#if alternates.length}
 		<link rel="alternate" hreflang="x-default" href={addressIn(path, baseLocale)}>
 	{/if}
-	<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous">
+	{#each fonts as f (f)}
+		<link rel="preload" href={f} as="font" type="font/woff2" crossorigin="anonymous">
+	{/each}
 	<script src={enhanceUrl} defer></script>
+	{#if scene}<script src={sceneUrl} defer></script>{/if}
 </svelte:head>
 
 <SkipLink />
-<Header {path} {available} />
-<main id="main" tabindex="-1">
+<Header {path} {available} {current} />
+<main id="main" tabindex="-1" data-pagefind-body={searchable ? '' : undefined}>
 	{#if fallback}
-		<Callout kind="untranslated">
-			<p>{m.untranslated_text()} <a href={TRANSLATE}>{m.untranslated_help()}</a></p>
-		</Callout>
+		<div class="notice">
+			<Callout kind="untranslated">
+				<p>{m.untranslated_text()} <a href={TRANSLATE}>{m.untranslated_help()}</a></p>
+			</Callout>
+		</div>
 		<div lang={baseLocale} data-content>
 			{@render children()}
 		</div>
@@ -76,16 +99,20 @@
 	{/if}
 </main>
 <Footer />
+<BottomBar {current} />
+<PageMap systems={installSystems()} compared={compareProducts().slice(1)} />
+<SearchDialog />
 
 <style>
 	main {
 		display: block;
-		max-width: var(--width-page);
-		margin-inline: auto;
-		padding-inline: var(--width-gutter);
-		padding-block-end: var(--space-2xl);
 	}
 	main:focus {
 		outline: none;
+	}
+	.notice {
+		max-width: var(--width-docs);
+		margin: 0 auto;
+		padding: var(--space-4) var(--space-4) 0;
 	}
 </style>

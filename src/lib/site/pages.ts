@@ -1,9 +1,9 @@
-// Every page of the site, with the languages it really exists in. Layout reads it for
-// the fallback notice, canonical and hreflang; sitemap.xml lists the indexed ones.
-// Pages made of content files (content/<code>/...md) will be added from those files;
-// the pages written as Svelte routes are listed here, and Layout refuses to render a
-// page that is missing.
+// Every page of the site, with the languages it really exists in. Layout reads it for the
+// fallback notice, canonical and hreflang; sitemap.xml lists the indexed ones. The pages
+// written in Markdown come from content/ (content.ts); the few written as Svelte routes
+// are listed here, and Layout refuses to render a page that is in neither.
 import { locales, baseLocale, localizeHref, type Locale } from '#lib/paraglide/runtime.js';
+import { contentFiles, contentPaths } from './content.ts';
 
 export interface SitePage {
 	/** The address in English, with the trailing slash. */
@@ -19,13 +19,7 @@ export interface SitePage {
 	sources: readonly string[];
 }
 
-export const PAGES: readonly SitePage[] = [
-	{
-		path: '/',
-		translated: 'messages',
-		index: true,
-		sources: ['src/routes/+page.svelte', 'messages/{locale}.json']
-	},
+const ROUTES: readonly SitePage[] = [
 	{
 		// The component gallery; its sample texts are in English only.
 		path: '/_kit/',
@@ -34,6 +28,18 @@ export const PAGES: readonly SitePage[] = [
 		sources: ['src/routes/_kit/+page.svelte']
 	}
 ];
+
+const CONTENT: readonly SitePage[] = contentPaths().map((path) => {
+	const files = contentFiles(path);
+	return {
+		path,
+		translated: locales.filter((l) => files.some((f) => f.locale === l)),
+		index: true,
+		sources: [files[0]?.file.replace(/^content\/[^/]+\//, 'content/{locale}/') ?? '']
+	};
+});
+
+export const PAGES: readonly SitePage[] = [...CONTENT, ...ROUTES];
 
 export const ORIGIN = 'https://prostir.ishawyha.dev';
 
@@ -45,7 +51,7 @@ export const publishedLocales = (): Locale[] => locales.filter((l) => l !== PSEU
 
 export function findPage(path: string): SitePage {
 	const found = PAGES.find((p) => p.path === path);
-	if (!found) throw new Error(`${path} is not in src/lib/site/pages.ts`);
+	if (!found) throw new Error(`${path} is neither in content/ nor in src/lib/site/pages.ts`);
 	return found;
 }
 

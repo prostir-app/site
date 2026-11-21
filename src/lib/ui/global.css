@@ -1,5 +1,5 @@
-/* The base every page shares: tokens, fonts and plain elements (headings, paragraphs,
-   links, inline code). Everything with its own look is a component next to this file. */
+/* The base every page shares: tokens, fonts, plain elements and the link styles of the
+   UI kit. Everything with a look of its own is a component next to this file. */
 @import './tokens/generated.css';
 @import './fonts.css';
 
@@ -12,14 +12,18 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	/* anchors land below the sticky header */
+	scroll-padding-top: 5rem;
 }
 
 body {
 	margin: 0;
+	overflow-x: clip;
 	background: var(--color-background);
 	color: var(--color-text);
 	font-family: var(--font-sans);
 	font-size: var(--text-body);
+	font-weight: var(--weight-body);
 	line-height: var(--line-body);
 	overflow-wrap: break-word;
 }
@@ -37,40 +41,47 @@ body {
 	background: var(--color-selection);
 }
 
-a {
-	color: var(--color-accent-ink);
-	text-underline-offset: 0.15em;
-}
-
 h1,
 h2,
 h3 {
 	line-height: var(--line-heading);
-	font-weight: 600;
+	font-weight: var(--weight-heading);
+}
+
+/* Balanced lines only for the page title: balancing every heading costs layout time. */
+h1 {
 	text-wrap: balance;
 }
 
 h1 {
 	font-size: var(--text-h1);
-	letter-spacing: -0.01em;
-	margin-block: var(--space-xl) var(--space-s);
+	font-weight: var(--weight-display);
+	letter-spacing: -0.012em;
+	margin: 0 0 var(--space-4);
 }
 
 h2 {
 	font-size: var(--text-h2);
-	margin-block: var(--space-xl) var(--space-s);
+	margin: 0 0 var(--space-3);
 }
 
 h3 {
 	font-size: var(--text-h3);
-	margin-block: var(--space-l) var(--space-xs);
+	font-weight: 620;
+	margin: 0 0 var(--space-2);
 }
 
-p,
-ul,
-ol {
-	margin-block: 0 var(--space-m);
-	max-width: var(--width-text);
+p {
+	margin: 0 0 var(--space-4);
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+strong,
+b {
+	font-weight: var(--weight-strong);
 }
 
 code,
@@ -81,20 +92,55 @@ pre {
 }
 
 :not(pre) > code {
-	background: var(--color-well);
-	padding: 0.1em 0.35em;
+	padding: 0.05em 0.3em;
 	border-radius: var(--radius-small);
+	background: var(--color-well);
 	overflow-wrap: anywhere;
 }
 
 img,
 video {
+	display: block;
 	max-width: 100%;
 	height: auto;
 }
 
+/* LINKS. Three kinds, nothing else:
+   1. In the text: the accent ink and a thin underline that fills in (thicker, closer) on
+      hover and focus; a visited link is a quieter ink of the same hue. The underline
+      stays, so a link differs from text by more than colour (WCAG 1.4.1).
+   2. Cards (Card, EntryCard): the whole card is the target, see those components.
+   3. Actions (ActionLink): a link that moves you on (an arrow) or leaves the site (an
+      external mark with a spoken note).
+   Navigation and controls are links too, but they look like what they are; their
+   components set text-decoration: none. */
+a {
+	color: var(--color-accent-ink);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+	text-underline-offset: 0.26em;
+	transition:
+		text-decoration-color var(--motion-state),
+		text-underline-offset var(--motion-state),
+		text-decoration-thickness var(--motion-state);
+}
+
+a:where(:visited) {
+	color: var(--color-link-visited);
+}
+
+a:hover,
+a:focus-visible {
+	text-decoration-color: currentColor;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.17em;
+}
+
 .visually-hidden {
-	position: absolute;
+	/* never drawn, so it needs no web font (a hidden language name would fetch one) */
+	font-family: system-ui, sans-serif;
+	position: absolute !important;
 	width: 1px;
 	height: 1px;
 	margin: -1px;
@@ -105,12 +151,22 @@ video {
 	border: 0;
 }
 
+.muted {
+	color: var(--color-text-muted);
+}
+
+/* Without the script, controls that need it are not shown, so nothing on the page is dead. */
+html:not(.js) [data-needs-js] {
+	display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 		scroll-behavior: auto !important;
 	}
 }

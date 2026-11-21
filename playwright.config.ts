@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
-// Accessibility tests on the built site (build/), served by `vite preview`. CHROME_PATH
+// Tests on the built site (build/), served as GitHub Pages serves it (scripts/serve.js,
+// which also serves the search index added after the build). CHROME_PATH
 // may point at an installed Chrome or Chromium to skip Playwright's own download.
 export default defineConfig({
 	testDir: 'tests',
@@ -13,7 +14,7 @@ export default defineConfig({
 		launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}
 	},
 	webServer: {
-		command: 'node node_modules/vite/bin/vite.js preview --port 4173 --strictPort',
+		command: 'node scripts/serve.js 4173',
 		url: 'http://localhost:4173/',
 		reuseExistingServer: !process.env.CI
 	}

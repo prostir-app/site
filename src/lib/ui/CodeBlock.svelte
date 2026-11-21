@@ -1,10 +1,13 @@
 <!--
-	Code or commands, coloured at build time. Shell commands get a "$" prompt drawn by
-	CSS, so selecting or copying the text never takes it along. "Copy" appears only
-	with the script.
+	Code or commands, coloured at build time, dark in both themes like a terminal. A bar
+	above the code names it ("Terminal" for shell) and holds Copy, which appears only with
+	the script; if the browser refuses, the status line says to copy by hand. Shell
+	commands get a "$" prompt drawn by CSS, so copying never takes it along.
+	compact: smaller type and a capped height, for a monitor of the hero scene.
 -->
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
+	import Icon from './Icon.svelte';
 	import { highlight, type CodeLang } from './highlight.ts';
 
 	interface Props {
@@ -12,86 +15,119 @@
 		lang?: CodeLang;
 		/** Shown above the code; "Terminal" for shell commands by default. */
 		label?: string;
+		compact?: boolean;
+		/** Other versions of the code, keyed by id, that a control can switch to (the hero's system chips). */
+		variants?: Record<string, string>;
 	}
 
-	let { code, lang = 'sh', label }: Props = $props();
+	let { code, lang = 'sh', label, compact = false, variants }: Props = $props();
 
 	const html = $derived(highlight(code, lang));
 	const title = $derived(label ?? (lang === 'sh' ? m.code_terminal() : lang === 'text' ? '' : lang.toUpperCase()));
+	const alt = $derived(variants ? Object.entries(variants).map(([k, v]) => [k, highlight(v, lang)]) : []);
 </script>
 
-<div class="code" data-code>
+<div class="code" class:compact data-code>
 	<div class="bar">
-		<span class="title">{title}</span>
-		<button type="button" class="copy" data-copy data-copied={m.code_copied()} hidden>{m.code_copy()}</button>
-		<span class="visually-hidden" role="status"></span>
+		<span>{title}</span>
+		<button type="button" class="copy" data-copy data-copied={m.code_copied()} data-failed={m.code_copy_failed()} data-needs-js>
+			<Icon name="copy" size="s" /><span>{m.code_copy()}</span>
+		</button>
 	</div>
 	<!-- The HTML comes from Shiki, made from text in this repository. tabindex lets the
 	     keyboard scroll a long line (WCAG 2.1.1). -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<pre class={lang} tabindex="0"><code>{@html html}</code></pre>
+	<pre class={lang} tabindex="0"><code data-variants={alt.length ? '' : undefined}>{@html html}</code></pre>
+	{#each alt as [key, h] (key)}
+		<template data-variant={key}>{@html h}</template>
+	{/each}
+	<p class="status" role="status"></p>
 </div>
 
 <style>
 	.code {
-		margin-block: var(--space-m);
-		border: var(--stroke) solid var(--color-border);
+		margin: var(--space-3) 0 0;
 		border-radius: var(--radius);
-		background: var(--color-well);
+		overflow: hidden;
+		background: var(--color-code-bg);
+		color: var(--color-code-text);
 	}
 	.bar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-xs);
-		min-height: 2.5rem;
-		padding: var(--space-2xs) var(--space-2xs) 0 var(--space-m);
-		font-size: var(--text-small);
-		color: var(--color-text-muted);
+		min-height: 2.75rem;
+		padding: 0 0.375rem 0 0.875rem;
+		background: var(--color-code-bar);
+		font-size: var(--text-xs);
 	}
 	.copy {
-		min-height: 2rem;
-		min-width: 4.5rem;
-		padding: var(--space-2xs) var(--space-s);
-		border: var(--stroke) solid var(--color-control-border);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-height: 2.25rem;
+		padding: 0 0.625rem;
+		border: var(--stroke) solid var(--color-code-border);
 		border-radius: var(--radius-small);
-		background: var(--color-surface);
-		color: var(--color-text);
+		background: transparent;
+		color: var(--color-code-text);
 		font: inherit;
 		cursor: pointer;
 		transition: background-color var(--motion-hover);
 	}
 	.copy:hover {
-		background: var(--color-control-hover);
+		background: color-mix(in srgb, var(--color-code-text) 8%, transparent);
 	}
-	.copy[hidden] {
-		display: none;
+	.copy:focus-visible {
+		outline-color: var(--color-code-focus);
 	}
 	pre {
 		margin: 0;
-		padding: var(--space-xs) var(--space-m) var(--space-s);
+		padding: 0.875rem;
 		overflow-x: auto;
-		font-size: var(--text-small);
+		font-size: 0.875rem;
 		line-height: 1.6;
 		tab-size: 4;
 	}
 	pre:focus-visible {
-		outline-offset: -2px;
+		outline-color: var(--color-code-focus);
+		outline-offset: -3px;
+	}
+	.compact pre {
+		max-height: 10.5em;
+		padding: var(--space-3);
+		font-size: 0.8125rem;
+	}
+	.compact .bar {
+		min-height: 2.5rem;
+	}
+	.status {
+		margin: 0;
+		padding: 0 0.875rem;
+		font-size: var(--text-xs);
+		color: var(--color-code-fail);
+	}
+	.status:not(:empty) {
+		padding-bottom: 0.625rem;
+	}
+	/* "Copied" is for screen readers; the button already shows it. */
+	.status:global(.done) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 	.sh :global(.cmd)::before {
 		content: '$ ';
-		color: var(--color-text-muted);
+		color: var(--color-code-muted);
 	}
 	pre :global(.t-comment) {
-		color: var(--color-text-muted);
+		color: var(--color-code-muted);
 		font-style: italic;
 	}
 	pre :global(.t-keyword),
 	pre :global(.t-function) {
-		color: var(--color-accent-ink);
-	}
-	pre :global(.t-string),
-	pre :global(.t-string-expression) {
-		color: var(--color-text);
+		color: var(--color-code-focus);
 	}
 </style>

@@ -1,11 +1,21 @@
-// The only script the pages load (budget: 5 KB gzip). Every page works without it; it
-// adds what needs a script, found by data-* attributes in the HTML:
-//   [data-os-tabs]        system tabs; the choice is kept between pages, #fedora opens it
-//   [data-copy]           "Copy" next to a code block
-//   [data-theme-choice]   theme and palette in the footer
-// Nothing is loaded from the network. localStorage only keeps what the visitor chose.
+// The script every page loads. Every page works without it; it adds what needs a script,
+// found by data-* attributes in the HTML:
+//   [data-theme-toggle]     theme: as in the system, light, dark
+//   [data-palette-choice]   palette in the footer
+//   [data-os-tabs]          system tabs; the choice is kept between pages, #fedora opens it
+//   [data-os-chip]          the system chips of the hero's install monitor (same choice)
+//   [data-copy]             Copy on a code block, with a visible result either way
+//   [data-video]            a video that loads only when asked
+//   [data-open-map]         the site map dialog
+//   [data-open-search]      search (search.js and its index load when it opens), also /
+//   [data-toc]              "On this page" follows the reading position
+//   [data-side]             the docs tree folds behind a button on narrow screens
+//   [data-comparison]       #immersed marks that program's column
+// Nothing is loaded from other sites. localStorage keeps only what the visitor chose.
 (() => {
 	const doc = document.documentElement;
+	/** @param {string} sel @param {ParentNode} [root] */
+	const all = (sel, root = document) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(sel)]);
 	const store = {
 		get: (/** @type {string} */ k) => {
 			try {
@@ -23,20 +33,48 @@
 			}
 		}
 	};
-	/** @param {ParentNode} root @param {string} sel */
-	const all = (root, sel) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(sel)]);
 
-	// System tabs. Without the script every system is shown under its heading.
+	// Theme: each press goes system, light, dark; the label says which is on.
+	const THEMES = ['system', 'light', 'dark'];
+	for (const btn of all('[data-theme-toggle]')) {
+		const show = () => {
+			const t = doc.dataset.theme ?? 'system';
+			btn.setAttribute('aria-label', `${btn.dataset.label}: ${btn.dataset[t]}`);
+		};
+		show();
+		btn.addEventListener('click', () => {
+			const next = THEMES[(THEMES.indexOf(doc.dataset.theme ?? 'system') + 1) % 3] ?? 'system';
+			if (next === 'system') delete doc.dataset.theme;
+			else doc.dataset.theme = next;
+			store.set('prostir.theme', next === 'system' ? null : next);
+			show();
+			document.dispatchEvent(new CustomEvent('prostir:theme'));
+		});
+	}
+
+	// Palette.
+	for (const input of /** @type {HTMLInputElement[]} */ (all('[data-palette-choice] input'))) {
+		input.checked = input.value === (doc.dataset.palette ?? 'ink');
+		input.addEventListener('change', () => {
+			if (input.value === 'ink') delete doc.dataset.palette;
+			else doc.dataset.palette = input.value;
+			store.set('prostir.palette', input.value === 'ink' ? null : input.value);
+			document.dispatchEvent(new CustomEvent('prostir:theme'));
+		});
+	}
+
+	// System tabs and chips: one choice, kept between pages.
 	const OS_KEY = 'prostir.os';
-	const groups = all(document, '[data-os-tabs]');
-	/** Each tab with the panel it controls. @param {HTMLElement} g */
-	const pairs = (g) =>
-		all(g, '[role=tab]').map((tab) => ({ tab, panel: document.getElementById(tab.getAttribute('aria-controls') ?? '') }));
+	const groups = all('[data-os-tabs]');
+	const chips = all('[data-os-chip]');
+	/** @param {HTMLElement} g */
+	const pairs = (g) => all('[role=tab]', g).map((tab) => ({ tab, panel: document.getElementById(tab.getAttribute('aria-controls') ?? '') }));
 	/** @param {string | null} os @param {boolean} remember */
 	const pick = (os, remember) => {
 		for (const g of groups) {
 			const list = pairs(g);
-			const chosen = list.some((p) => p.panel?.dataset.os === os) ? os : list[0]?.panel?.dataset.os;
+			const has = (/** @type {string | null | undefined} */ x) => list.some((p) => p.panel?.dataset.os === x);
+			const chosen = has(os) ? os : has(g.dataset.initial) ? g.dataset.initial : list[0]?.panel?.dataset.os;
 			for (const { tab, panel } of list) {
 				const on = panel?.dataset.os === chosen;
 				if (panel) panel.hidden = !on;
@@ -50,6 +88,13 @@
 					if (t.left < r.left) row.scrollLeft += t.left - r.left - 24;
 					else if (t.right > r.right) row.scrollLeft += t.right - r.right + 24;
 				}
+			}
+		}
+		if (os && chips.some((c) => c.dataset.osChip === os)) {
+			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.osChip === os));
+			for (const code of all('code[data-variants]')) {
+				const t = code.closest('[data-code]')?.querySelector(`template[data-variant="${os}"]`);
+				if (t) code.innerHTML = t.innerHTML;
 			}
 		}
 		if (remember && os) store.set(OS_KEY, os);
@@ -76,45 +121,158 @@
 		list.hidden = false;
 		g.dataset.ready = '';
 	}
-	if (groups.length) pick(location.hash.slice(1) || store.get(OS_KEY), false);
+	for (const c of chips) c.addEventListener('click', () => pick(c.dataset.osChip ?? null, true));
+	const hashOs = location.hash.slice(1);
+	if (groups.length || chips.length) pick(hashOs || store.get(OS_KEY), false);
+	// A link to /install/#fedora lands on the tabs once the panel is shown.
+	if (hashOs && groups.some((g) => g.querySelector(`[data-os="${CSS.escape(hashOs)}"]`))) {
+		document.getElementById(hashOs)?.closest('[data-os-tabs]')?.scrollIntoView();
+	}
 
-	// "Copy": the text of the code block, without the prompts (they are drawn by CSS).
-	for (const b of all(document, '[data-copy]')) {
-		const label = b.textContent;
+	// Copy, with a visible result either way.
+	for (const b of all('[data-copy]')) {
+		const label = b.querySelector('span');
+		const text = label?.textContent ?? '';
 		/** @type {ReturnType<typeof setTimeout> | undefined} */
 		let timer;
-		b.hidden = false;
 		b.addEventListener('click', async () => {
 			const block = b.closest('[data-code]');
 			const code = block?.querySelector('code');
 			const status = block?.querySelector('[role=status]');
-			if (!code) return;
+			if (!code || !label) return;
+			let ok = false;
 			try {
 				await navigator.clipboard.writeText(code.textContent ?? '');
-				b.textContent = b.dataset.copied ?? label;
-				if (status) status.textContent = b.dataset.copied ?? '';
-				clearTimeout(timer);
-				timer = setTimeout(() => {
-					b.textContent = label;
-					if (status) status.textContent = '';
-				}, 2000);
+				ok = true;
 			} catch {
-				/* no clipboard access: the text can still be selected by hand */
+				/* no clipboard access */
+			}
+			label.textContent = ok ? (b.dataset.copied ?? text) : text;
+			// The status line is read out; it shows only when copying failed.
+			if (status) {
+				status.textContent = (ok ? b.dataset.copied : b.dataset.failed) ?? '';
+				status.classList.toggle('done', ok);
+			}
+			clearTimeout(timer);
+			timer = setTimeout(() => (label.textContent = text), 2000);
+		});
+	}
+
+	// Video: load the file only when asked.
+	for (const box of all('[data-video]')) {
+		const btn = /** @type {HTMLButtonElement | null} */ (box.querySelector('button[data-src]'));
+		const state = /** @type {HTMLElement | null} */ (box.querySelector('[role=status]'));
+		btn?.addEventListener('click', () => {
+			if (!state) return;
+			const v = document.createElement('video');
+			v.controls = true;
+			v.muted = true;
+			v.playsInline = true;
+			v.preload = 'auto';
+			v.src = btn.dataset.src ?? '';
+			v.setAttribute('aria-label', btn.textContent?.trim() ?? '');
+			state.textContent = state.dataset.loading ?? '';
+			v.addEventListener('canplay', () => (state.textContent = ''), { once: true });
+			v.addEventListener('error', () => {
+				state.textContent = `${state.dataset.error} `;
+				const a = document.createElement('a');
+				a.href = v.src;
+				a.textContent = state.dataset.errorLink ?? '';
+				state.append(a);
+			});
+			btn.replaceWith(v);
+			v.play().catch(() => {});
+			v.focus();
+		});
+	}
+
+	// Dialogs: the site map and search close on Escape (native), Close, or a press outside.
+	for (const dlg of /** @type {HTMLDialogElement[]} */ (all('dialog'))) {
+		dlg.addEventListener('click', (e) => {
+			const t = /** @type {HTMLElement} */ (e.target);
+			if (t === dlg || t.closest('[data-close]')) dlg.close();
+		});
+	}
+	const map = /** @type {HTMLDialogElement | null} */ (document.getElementById('pagemap'));
+	for (const b of all('[data-open-map]')) b.addEventListener('click', () => map?.showModal());
+	map?.addEventListener('click', (e) => {
+		if (/** @type {HTMLElement} */ (e.target).closest('a')) map.close();
+	});
+
+	// Search: its script (search.js) and the index load only when search opens: the header
+	// button or the / key.
+	const dlg = /** @type {HTMLDialogElement | null} */ (document.getElementById('search'));
+	if (dlg?.dataset.script) {
+		const src = dlg.dataset.script;
+		/** @type {Promise<void> | null} */
+		let ready = null;
+		const open = () => {
+			if (!dlg.open) dlg.showModal();
+			/** @type {HTMLElement | null} */ (dlg.querySelector('input'))?.focus();
+			ready ??= import(/* @vite-ignore */ src).then((mod) => mod.init(dlg));
+			ready.catch(() => {
+				ready = null;
+				const state = /** @type {HTMLElement | null} */ (dlg.querySelector('[role=status]'));
+				if (state) state.textContent = state.dataset.error ?? '';
+			});
+		};
+		for (const b of all('[data-open-search]')) b.addEventListener('click', open);
+		addEventListener('keydown', (e) => {
+			const tag = document.activeElement?.tagName ?? '';
+			if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(tag) && !document.querySelector('dialog[open]')) {
+				e.preventDefault();
+				open();
 			}
 		});
 	}
 
-	// Theme and palette.
-	for (const input of /** @type {HTMLInputElement[]} */ (all(document, '[data-theme-choice] input'))) {
-		const key = input.name === 'palette' ? 'palette' : 'theme';
-		const now = doc.dataset[key] ?? (key === 'palette' ? 'ink' : 'system');
-		input.checked = input.value === now;
-		input.addEventListener('change', () => {
-			const plain = input.value === 'system' || input.value === 'ink';
-			if (plain) delete doc.dataset[key];
-			else doc.dataset[key] = input.value;
-			store.set(`prostir.${key}`, plain ? null : input.value);
+	// "On this page" marks the section being read: the last one whose top has passed a line
+	// a quarter down the screen.
+	const tocLinks = /** @type {HTMLAnchorElement[]} */ (all('[data-toc] a'));
+	if (tocLinks.length) {
+		const secs = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+		let tick = false;
+		const mark = () => {
+			tick = false;
+			const line = innerHeight * 0.25;
+			let cur = secs[0];
+			for (const s of secs) if (s && s.getBoundingClientRect().top <= line) cur = s;
+			for (const a of tocLinks) {
+				if (cur && a.hash === `#${cur.id}`) a.setAttribute('aria-current', 'true');
+				else a.removeAttribute('aria-current');
+			}
+		};
+		addEventListener('scroll', () => {
+			if (!tick) {
+				tick = true;
+				requestAnimationFrame(mark);
+			}
+		}, { passive: true });
+		mark();
+	}
+	// The folded twin closes after a jump.
+	for (const a of all('details a[href^="#"]')) a.addEventListener('click', () => a.closest('details')?.removeAttribute('open'));
+
+	// The docs tree folds behind a button on narrow screens.
+	for (const side of all('[data-side]')) {
+		const btn = side.querySelector('button');
+		btn?.addEventListener('click', () => {
+			const open = !side.classList.contains('is-open');
+			side.classList.toggle('is-open', open);
+			btn.setAttribute('aria-expanded', String(open));
 		});
 	}
-	for (const el of all(document, '[data-theme-choice]')) el.hidden = false;
+
+	// Comparison: #immersed marks that program's column.
+	const markColumn = () => {
+		for (const c of all('[data-comparison] .is-target')) c.classList.remove('is-target');
+		const id = decodeURIComponent(location.hash.slice(1));
+		if (!id) return;
+		const cells = all(`[data-comparison] [data-col="${CSS.escape(id)}"]`);
+		for (const c of cells) c.classList.add('is-target');
+	};
+	if (document.querySelector('[data-comparison]')) {
+		addEventListener('hashchange', markColumn);
+		markColumn();
+	}
 })();

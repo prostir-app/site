@@ -1,0 +1,22 @@
+{
+	"_about": "The one place that says which systems and headsets Prostir supports. Texts elsewhere stay generic; pages, titles and descriptions read names from here. Words are in messages/ (support_state_*, support_note_*). Sources: README.md (Requirements, Limitations), plans/architecture-0.2.0.md (3.4, 3.5, 4.5, 4.6), plans/site.md section 9.",
+	"systems": [
+		{ "id": "kde", "name": "KDE Plasma 6 (Wayland)", "short": "KDE Plasma", "os": "Linux", "state": "works" },
+		{ "id": "hyprland", "name": "Hyprland", "short": "Hyprland", "os": "Linux", "state": "works" },
+		{ "id": "gnome", "name": "GNOME", "short": "GNOME", "os": "Linux", "state": "planned", "version": "0.2.0" },
+		{ "id": "sway", "name": "Sway", "short": "Sway", "os": "Linux", "state": "planned", "version": "0.2.0" },
+		{ "id": "windows", "name": "Windows", "short": "Windows", "os": "Windows", "state": "planned", "version": "0.2.0", "note": "support_note_windows" },
+		{ "id": "x11", "name": "X11 (i3, XFCE, Cinnamon)", "short": "X11", "os": "Linux", "state": "later" },
+		{ "id": "macos", "name": "macOS", "short": "macOS", "os": "macOS", "state": "later" }
+	],
+	"headsets": [
+		{ "id": "meta-quest-3", "name": "Meta Quest 3", "family": "Meta Quest", "state": "tested-author", "primary": true },
+		{ "id": "meta-quest-3s", "name": "Meta Quest 3S", "family": "Meta Quest", "state": "untested", "note": "support_note_quest3s", "primary": true },
+		{ "id": "meta-quest-2", "name": "Meta Quest 2", "family": "Meta Quest", "state": "untested", "primary": false },
+		{ "id": "meta-quest-pro", "name": "Meta Quest Pro", "family": "Meta Quest", "state": "untested", "primary": false },
+		{ "id": "pico-4", "name": "Pico 4", "family": "Pico", "state": "test-build", "version": "0.2.0", "primary": false },
+		{ "id": "htc-vive-focus", "name": "HTC Vive Focus", "family": "HTC Vive", "state": "test-build", "version": "0.2.0", "primary": false },
+		{ "id": "htc-vive-xr-elite", "name": "HTC Vive XR Elite", "family": "HTC Vive", "state": "test-build", "version": "0.2.0", "primary": false },
+		{ "id": "android-xr", "name": "Android XR", "family": "Android XR", "state": "test-build", "version": "0.2.0", "primary": false }
+	]
+}

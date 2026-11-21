@@ -1,37 +1,108 @@
-# Sizes for the web pages. Colours, radii and line widths come from the window's themes
-# (crates/prostir-window/themes/*.toml); scripts/tokens.js turns both into CSS variables.
+# Sizes and the few colours of the web pages. The palette (surfaces, text, accent, focus)
+# comes from the window's themes (crates/prostir-window/themes/*.toml); scripts/tokens.js
+# turns both into CSS variables.
 
-# Spacing scale, rem.
+[font]
+# Commissioner: a humanist sans with a calm, warm voice for long manual pages and
+# clear Cyrillic; one variable file per script. Code stays in Noto Sans Mono.
+sans = "Commissioner"
+mono = "Noto Sans Mono"
+
+# Weights of the variable font.
+[weight]
+body = 380
+medium = 500
+strong = 600
+heading = 650
+display = 680
+
+# The spacing scale, rem (1rem = 16px): the only distances the site uses.
+#   1  4px   an icon and its label
+#   2  8px   things that belong together tightly: chips, a label and its value
+#   3 12px   a heading and the text right under it
+#   4 16px   paragraphs and list items inside one block
+#   5 24px   blocks inside a card; card padding on phones
+#   6 32px   card padding on wide screens; gap between cards
+#   7 48px   between groups of a page (h2 sections)
+#   8 72px   between sections of the home page; page title to content
+#   9 112px  after the hero
+# Related things sit one step apart, unrelated ones two or more.
 [space]
-2xs = 0.25
-xs = 0.5
-s = 0.75
-m = 1
-l = 1.5
-xl = 2.5
-2xl = 4
+1 = 0.25
+2 = 0.5
+3 = 0.75
+4 = 1
+5 = 1.5
+6 = 2
+7 = 3
+8 = 4.5
+9 = 7
+
+# On narrow screens the three largest steps come down: the same rhythm, a smaller register.
+[space_narrow]
+7 = 2.5
+8 = 3.5
+9 = 4.5
 
 # Type scale, rem: [at a 360 px wide screen, at 1280 px and wider], smooth in between.
 [text]
-small = [0.8125, 0.875]
+xs = [0.8125, 0.8125]
+small = [0.875, 0.9375]
 body = [1, 1.0625]
-lead = [1.125, 1.25]
-h3 = [1.125, 1.25]
-h2 = [1.375, 1.75]
-h1 = [1.75, 2.75]
+lead = [1, 1.12]
+h3 = [1.05, 1.1]
+h2 = [1.5, 1.95]
+h1 = [1.85, 2.75]
+hero = [1.6, 2.5]
 
 [line]
-body = 1.6
-heading = 1.2
+body = 1.65
+tight = 1.5
+heading = 1.15
 
 # Widths. The gutter is the space at the page edges, rem, smooth like the type.
 [width]
-text = "68ch"
-page = "72rem"
-gutter = [1, 2]
-# Below this the layout is the phone one (in media queries; CSS variables cannot be
-# used there, so components repeat the number).
-narrow = "45rem"
+measure = "68ch"
+page = "77.5rem"
+wide = "82.5rem"
+docs = "87.5rem"
+gutter = [1, 1]
+# Below this the layout is the phone one; components repeat the number in media queries.
+narrow = "47.5rem"
 
-[font]
-mono = "Noto Sans Mono"
+# Colours the site adds to the window's palettes, the same in both palettes.
+[light]
+seam = "#B06A00"          # honey: the magnet seam and the partial mark, the one warm note
+seam_ink = "#8A5300"      # honey as text
+link_visited = "#3E4F99"  # a visited link: a quieter ink of the same hue
+code_bg = "#0F1A33"       # code stays dark in both themes, like a terminal
+code_text = "#E6ECF8"
+code_muted = "#A4B1CC"     # comments and the prompt
+code_bar = "#22304F"
+code_border = "#6B7FA8"
+code_focus = "#7EA7FF"
+code_fail = "#FF9B9B"
+sky_top = "#8FB0E6"       # the scene: the app's sunset panorama
+sky_low = "#F4D3A6"
+floor = "#D8DFEC"
+panel_shadow = "#0F1A3329"
+backdrop = "#0A101E8C"
+video_bg = "#000000"
+
+[dark]
+seam = "#F2B544"
+seam_ink = "#F2B544"
+link_visited = "#A9B6E0"
+code_bg = "#0A101E"
+code_text = "#E6ECF8"
+code_muted = "#A4B1CC"
+code_bar = "#1E2B48"
+code_border = "#6B7FA8"
+code_focus = "#7EA7FF"
+code_fail = "#FF9B9B"
+sky_top = "#070C18"       # the app's aurora at night
+sky_low = "#0F3B45"
+floor = "#0A101E"
+panel_shadow = "#0000008C"
+backdrop = "#0A101E8C"
+video_bg = "#000000"

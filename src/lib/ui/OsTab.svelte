@@ -11,28 +11,21 @@
 	const tag = $derived(`h${tabs.level()}`);
 </script>
 
-<div class="panel" id="{tabs.uid}-{os}" data-os={os}>
+<div class="panel" id={tabs.panelId(os)} data-os={os}>
 	<svelte:element this={tag} class="heading">{label}</svelte:element>
 	{@render children()}
 </div>
 
 <style>
-	.panel {
-		margin-block-end: var(--space-s);
-		padding: var(--space-m);
-		border: var(--stroke) solid var(--color-border);
-		border-radius: var(--radius-large);
-		background: var(--color-surface);
-	}
 	.panel > :global(:last-child) {
-		margin-block-end: 0;
+		margin-bottom: 0;
+	}
+	.panel :global(p) {
+		margin: var(--space-3) 0 0;
 	}
 	.heading {
-		margin-block: 0 var(--space-xs);
-		font-size: var(--text-h3);
-	}
-	.heading + :global(*) {
-		margin-block-start: 0;
+		margin: var(--space-5) 0 var(--space-1);
+		font-size: 1.05em;
 	}
 	/* With tabs, the selected tab names the panel; the heading stays for screen readers. */
 	:global([data-os-tabs][data-ready]) .heading {

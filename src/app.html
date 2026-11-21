@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<!-- The chosen theme and palette before anything is drawn, so the page does not flash. -->
-		<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("prostir.theme"),p=s.getItem("prostir.palette");if(t==="light"||t==="dark")d.dataset.theme=t;if(p==="graphite")d.dataset.palette=p}catch(e){}</script>
+		<script>var d=document.documentElement;d.classList.add("js");try{var s=localStorage,t=s.getItem("prostir.theme"),p=s.getItem("prostir.palette");if(t==="light"||t==="dark")d.dataset.theme=t;if(p==="graphite")d.dataset.palette=p}catch(e){}</script>
 		<link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml">
 		%sveltekit.head%
 	</head>
