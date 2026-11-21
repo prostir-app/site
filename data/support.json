@@ -1,5 +1,5 @@
 {
-	"_about": "The one place that says which systems and headsets Prostir supports. Texts elsewhere stay generic; pages, titles and descriptions read names from here. Words are in messages/ (support_state_*, support_note_*). Sources: README.md (Requirements, Limitations), plans/architecture-0.2.0.md (3.4, 3.5, 4.5, 4.6), plans/site.md section 9.",
+	"_about": "The one place that says which systems and headsets Prostir supports. Texts elsewhere stay generic; pages, titles and descriptions read names from here. Headsets go by family: what matters is the headset's system and OpenXR runtime, not the model. 'tested' lists the models someone has confirmed (with a report); titles name those of the main family (%headsets%), never a model nobody has checked. Words are in messages/ (support_state_*, support_family_*, support_note_*). Sources: README.md (Requirements, Limitations), plans/architecture-0.2.0.md (3.4, 3.5, 4.5, 4.6), plans/site.md section 9.",
 	"systems": [
 		{ "id": "kde", "name": "KDE Plasma 6 (Wayland)", "short": "KDE Plasma", "os": "Linux", "state": "works" },
 		{ "id": "hyprland", "name": "Hyprland", "short": "Hyprland", "os": "Linux", "state": "works" },
@@ -10,13 +10,59 @@
 		{ "id": "macos", "name": "macOS", "short": "macOS", "os": "macOS", "state": "later" }
 	],
 	"headsets": [
-		{ "id": "meta-quest-3", "name": "Meta Quest 3", "family": "Meta Quest", "state": "tested-author", "primary": true },
-		{ "id": "meta-quest-3s", "name": "Meta Quest 3S", "family": "Meta Quest", "state": "untested", "note": "support_note_quest3s", "primary": true },
-		{ "id": "meta-quest-2", "name": "Meta Quest 2", "family": "Meta Quest", "state": "untested", "primary": false },
-		{ "id": "meta-quest-pro", "name": "Meta Quest Pro", "family": "Meta Quest", "state": "untested", "primary": false },
-		{ "id": "pico-4", "name": "Pico 4", "family": "Pico", "state": "test-build", "version": "0.2.0", "primary": false },
-		{ "id": "htc-vive-focus", "name": "HTC Vive Focus", "family": "HTC Vive", "state": "test-build", "version": "0.2.0", "primary": false },
-		{ "id": "htc-vive-xr-elite", "name": "HTC Vive XR Elite", "family": "HTC Vive", "state": "test-build", "version": "0.2.0", "primary": false },
-		{ "id": "android-xr", "name": "Android XR", "family": "Android XR", "state": "test-build", "version": "0.2.0", "primary": false }
-	]
+		{
+			"id": "meta-quest",
+			"name": "Meta Quest",
+			"platform": "Horizon OS",
+			"state": "works",
+			"models": ["Meta Quest 3", "Meta Quest 3S", "Meta Quest 2", "Meta Quest Pro"],
+			"tested": ["Meta Quest 3"],
+			"primary": true
+		},
+		{
+			"id": "pico",
+			"name": "Pico",
+			"platform": "Pico OS",
+			"state": "test-build",
+			"version": "0.2.0",
+			"models": ["Pico 4", "Pico 4 Ultra", "Pico Neo 3"],
+			"tested": []
+		},
+		{
+			"id": "htc-vive",
+			"name": "HTC Vive",
+			"platform": "Vive OS",
+			"state": "test-build",
+			"version": "0.2.0",
+			"models": ["HTC Vive Focus 3", "HTC Vive Focus Vision", "HTC Vive XR Elite"],
+			"tested": []
+		},
+		{
+			"id": "android-xr",
+			"name": "Android XR",
+			"platform": "Android XR",
+			"state": "test-build",
+			"version": "0.2.0",
+			"models": ["Samsung Galaxy XR"],
+			"tested": []
+		},
+		{
+			"id": "other-android",
+			"nameKey": "support_family_other",
+			"state": "test-build",
+			"version": "0.2.0",
+			"note": "support_note_other",
+			"models": [],
+			"tested": []
+		},
+		{
+			"id": "pc-vr",
+			"nameKey": "support_family_pc",
+			"state": "planned",
+			"note": "support_note_pc",
+			"models": ["Valve Index", "HTC Vive Pro", "Bigscreen Beyond", "Pimax", "HP Reverb"],
+			"tested": []
+		}
+	],
+	"unsupported": ["Apple Vision Pro"]
 }

@@ -127,7 +127,6 @@
 	"support_state_untested": "untested",
 	"support_state_test_build": "test build in {version}",
 	"support_note_windows": "the last step of 0.2.0, may come a little later",
-	"support_note_quest3s": "made for it too",
 	"support_family": "Family",
 	"support_tested": "Checked on models: {count}",
 	"support_unsupported": "{names} is not supported: its system has no OpenXR for other apps.",

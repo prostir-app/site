@@ -51,6 +51,11 @@ const LEVEL: Record<SupportState, SupportEntry['level']> = {
 	later: 'later'
 };
 
+function label(state: SupportState, version?: string): string {
+	if (state === 'planned' && !version) return msg('support_state_planned_open');
+	return msg(`support_state_${state.replace('-', '_')}`, { version: version ?? '' });
+}
+
 function entry(x: { id: string; name: string; state: string; version?: string; note?: string }): SupportEntry {
 	const state = x.state as SupportState;
 	if (!(state in LEVEL)) throw new Error(`support.json: ${x.id} has an unknown state "${x.state}"`);
@@ -58,18 +63,38 @@ function entry(x: { id: string; name: string; state: string; version?: string; n
 		id: x.id,
 		name: x.name,
 		state,
-		label: msg(`support_state_${state.replace('-', '_')}`, { version: x.version ?? '' }),
+		label: label(state, x.version),
 		...(x.note ? { note: msg(x.note) } : {}),
 		level: LEVEL[state]
 	};
 }
 
 export const supportSystems = (): SupportEntry[] => support.systems.map(entry);
-export const supportHeadsets = (): SupportEntry[] => support.headsets.map(entry);
 
-/** Systems and headsets that are planned, for "What is next". */
+export interface HeadsetFamily extends SupportEntry {
+	/** The headset's system: Horizon OS, Pico OS. */
+	platform?: string;
+	/** The models of the family Prostir is built for. */
+	models: string[];
+	/** The models someone has confirmed, with a report. */
+	tested: string[];
+}
+
+/** Headsets by family: what matters is the system and its OpenXR runtime, not the model. */
+export const headsetFamilies = (): HeadsetFamily[] =>
+	support.headsets.map((h) => ({
+		...entry({ ...h, name: 'nameKey' in h && h.nameKey ? msg(h.nameKey) : (h.name ?? h.id) }),
+		...('platform' in h && h.platform ? { platform: h.platform } : {}),
+		models: h.models,
+		tested: h.tested
+	}));
+
+/** Headsets Prostir does not run on (the reason is in support_unsupported). */
+export const unsupportedHeadsets = (): string[] => support.unsupported;
+
+/** Systems and headset families that are coming, for "What is next". */
 export const planned = (): SupportEntry[] =>
-	[...supportSystems(), ...supportHeadsets()].filter((x) => x.state === 'planned' || x.state === 'later' || x.state === 'test-build');
+	[...supportSystems(), ...headsetFamilies()].filter((x) => x.state === 'planned' || x.state === 'later' || x.state === 'test-build');
 
 /**
  * Fills the names from the data file into a text: %desktops% (the desktops that work),
@@ -79,12 +104,12 @@ export const planned = (): SupportEntry[] =>
 export function fillData(text: string): string {
 	if (!text.includes('%')) return text;
 	const works = support.systems.filter((x) => x.state === 'works');
-	const primary = support.headsets.filter((h) => h.primary);
+	const primary = support.headsets.filter((h) => 'primary' in h && h.primary);
 	return text
 		.replaceAll('%desktops%', list(works.map((x) => x.short)))
 		.replaceAll('%os%', list([...new Set(works.map((x) => x.os))]))
-		.replaceAll('%headsets%', list(primary.map((h) => h.name)))
-		.replaceAll('%family%', list([...new Set(primary.map((h) => h.family))]));
+		.replaceAll('%headsets%', list(primary.flatMap((h) => (h.tested.length ? h.tested : h.models))))
+		.replaceAll('%family%', list(primary.map((h) => ('name' in h && h.name ? h.name : h.id))));
 }
 
 // ---------- install ----------

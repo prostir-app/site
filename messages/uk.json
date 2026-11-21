@@ -127,7 +127,6 @@
 	"support_state_untested": "не перевірено",
 	"support_state_test_build": "тестова збірка в {version}",
 	"support_note_windows": "останнім кроком 0.2.0, може вийти трохи пізніше",
-	"support_note_quest3s": "зроблено й для нього",
 	"support_family": "Родина",
 	"support_tested": "Перевірено на моделях: {count}",
 	"support_unsupported": "{names} не підтримується: його система не дає OpenXR іншим програмам.",
