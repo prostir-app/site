@@ -2,7 +2,7 @@
 	"ci": {
 		"collect": {
 			"staticDistDir": "./build",
-			"url": ["http://localhost/"],
+			"url": ["http://localhost/", "http://localhost/install/", "http://localhost/compare/", "http://localhost/guides/usb-cable/"],
 			"numberOfRuns": 3,
 			"settings": {
 				"chromeFlags": "--headless=new --no-sandbox"
