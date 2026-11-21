@@ -6,7 +6,7 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
 	import { href } from '#lib/site/href.ts';
-	import { fillData, installSystems, compareDraft } from '#lib/site/data.ts';
+	import { fillData, installSystems, compareDraft, compareSummary } from '#lib/site/data.ts';
 	import { localMedia } from '#lib/site/media.ts';
 	import type { PageMeta } from '#lib/site/content.ts';
 	import type { IconName } from '#lib/ui/Icon.svelte';
@@ -48,7 +48,7 @@
 		install_entry: { title: string; text: string; systems_label: string; go: string };
 		help_entry: { title: string; text: string; questions: Link[]; go: string };
 		guides_entry: { title: string; text: string; cards: { icon: IconName; title: string; text: string; path: string }[] };
-		better: { title: string; items: string[]; fair: string; go: string };
+		better: { title: string; go: string };
 		privacy: { title: string; text: string; link: string };
 		plans: { title: string; intro: string };
 	}
@@ -57,6 +57,8 @@
 	const h = $derived(meta as unknown as PageMeta & Home);
 	const mon = $derived(h.monitors);
 	const menuShot = localMedia('menu-monitors.webp');
+	// What Prostir has and the others do not, and where they are ahead: from the comparison's data.
+	const summary = compareSummary();
 </script>
 
 <HeroScene
@@ -129,9 +131,9 @@
 
 	<Band id="better" title={h.better.title}>
 		<ul>
-			{#each h.better.items as item (item)}<li>{item}</li>{/each}
+			{#each summary.wins as item (item)}<li>{item}</li>{/each}
 		</ul>
-		<p>{h.better.fair}</p>
+		<p>{summary.ahead}</p>
 		{#if compareDraft}<p>{m.compare_draft_short({ date: m.compare_check_date() })}</p>{/if}
 		{#snippet aside()}
 			<Card title={h.better.go} href={href('/compare/')} icon="compare" big />

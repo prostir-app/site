@@ -2,8 +2,8 @@
 // interface text on a /xx/ page comes in ⟦brackets⟧. Text outside them was written in
 // the code instead of messages/, and the check fails with where it is.
 // Not checked: page content shown in English ([data-content], a page with no copy in
-// the language), code (also code kept in a template), names (translate="no"), and parts marked as another language (lang="uk" in the language
-// list).
+// the language), code (also code kept in a template), names (translate="no"), and
+// parts marked as another language (lang="uk" in the language list).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,13 @@ const decode = (/** @type {string} */ s) =>
 
 /** Text a reader sees that is not in brackets (the product name aside). */
 function stray(/** @type {string} */ text) {
-	const rest = decode(text).replace(/⟦[^⟧]*⟧/g, '').replace(/\bProstir\b/g, '');
+	// a message can hold others ("⟦{row}: not in {others}⟧"): take the innermost first
+	let rest = decode(text);
+	for (let before = ''; before !== rest; ) {
+		before = rest;
+		rest = rest.replace(/⟦[^⟦⟧]*⟧/g, '');
+	}
+	rest = rest.replace(/\bProstir\b/g, '');
 	return /\p{L}/u.test(rest) ? rest.trim() : '';
 }
 

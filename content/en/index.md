@@ -75,7 +75,7 @@ who:
   title: Who Prostir is for
   intro: For people who work at a computer and want more screens where there is no room for them.
   items:
-    - title: Virtual monitors for a Linux laptop
+    - title: Virtual monitors for a %os% laptop
       text: Three big monitors on the sofa, on a train or in a hotel, without carrying them around. That is how Prostir started.
     - title: A small desk, more screens
       text: The monitors take the space around you, not the desk. Arrange them the way that suits you and save it as a profile.
@@ -86,7 +86,7 @@ who:
         path: /install/#systems
     - title: Private when people are around
       text: What is on the virtual monitors only you see, in the headset.
-    - title: An open-source Immersed alternative for Linux
+    - title: An open-source Immersed alternative for %os%
       text: Free, under GPL-3.0, no account, with new monitors where others only show the screens you already have.
 install_entry:
   title: Install
@@ -122,12 +122,7 @@ guides_entry:
       path: /local-api/#mcp
 better:
   title: How Prostir compares to paid apps
-  items:
-    - New monitors on Linux desktops where Immersed only shows the existing screens; Virtual Desktop does not support Linux.
-    - The headset microphone works as the PC microphone; Immersed has no such thing.
-    - Free, no account, open source. Immersed has a paid tier and an account; Virtual Desktop is paid.
-  fair: "To be fair: some systems and the Meta Horizon Store are theirs for now, not Prostir's. The details are in the comparison."
-  go: Comparison with Immersed, Virtual Desktop, Meta and WayVR
+  go: Comparison with Immersed, Virtual Desktop, Meta Virtual Display and WayVR
 privacy:
   title: Privacy
   text: Picture, sound and microphone go only between your headset and your PC, encrypted. There is no account. The user counter runs only if you answered Yes in the settings window, and it sends only the date.

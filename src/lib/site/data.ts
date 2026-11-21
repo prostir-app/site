@@ -149,6 +149,29 @@ export const compareDraft = compare.draft;
 export const compareProducts = (): ComparisonProduct[] =>
 	compare.products.map((p) => ({ id: p.id, name: p.name, mark: p.mark as ComparisonProduct['mark'], ...(p.mono ? { mono: p.mono } : {}) }));
 
+/** A cell as written: a value, [value, note] or { v, note, src }. */
+type Cell = string | readonly (string | null)[] | { v: string; note?: string; src?: string };
+const cell = (c: Cell): [string, string | undefined] =>
+	typeof c === 'string' ? [c, undefined] : Array.isArray(c) ? [c[0] ?? '', c[1] ?? undefined] : [(c as { v: string }).v, (c as { note?: string }).note];
+
+/**
+ * For the home page, from the same rows as the table: the top rows where Prostir has it
+ * and others do not ("{row}: not in {others}"), and the rows where others are ahead.
+ */
+export function compareSummary(): { wins: string[]; ahead: string } {
+	const names = compare.products.map((p) => p.name);
+	const value = (c: Cell) => cell(c)[0];
+	const wins = compare.rows
+		.filter((r) => 'top' in r && r.top && value(r.cells[0] as Cell) === 'yes')
+		.map((r) => ({ r, others: names.filter((_, i) => i > 0 && value(r.cells[i] as Cell) === 'no') }))
+		.filter((x) => x.others.length)
+		.map((x) => msg('compare_better', { row: msg(`compare_row_${x.r.id}`), others: list(x.others) }));
+	const ahead = compare.rows
+		.filter((r) => value(r.cells[0] as Cell) !== 'yes' && r.cells.slice(1).some((c) => value(c as Cell) === 'yes'))
+		.map((r) => msg(`compare_row_${r.id}`).toLowerCase());
+	return { wins, ahead: msg('compare_ahead', { rows: list(ahead) }) };
+}
+
 export function compareRows(onlyTop = false): ComparisonRow[] {
 	return compare.rows
 		.filter((r) => !onlyTop || ('top' in r && r.top))
@@ -156,7 +179,7 @@ export function compareRows(onlyTop = false): ComparisonRow[] {
 			id: r.id,
 			label: msg(`compare_row_${r.id}`),
 			cells: r.cells.map((c) => {
-				const [v, note] = Array.isArray(c) ? c : [c, undefined];
+				const [v, note] = cell(c);
 				const value = MARK[v ?? ''];
 				if (!value) throw new Error(`compare.json: ${r.id} has an unknown value "${v}"`);
 				return note ? { value, note: msg(`compare_note_${note}`) } : { value };

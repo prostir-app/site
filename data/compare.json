@@ -1,5 +1,5 @@
 {
-	"_about": "The comparison table. DRAFT: the cells come from research dated 2026-11-19 (plans/research-competitors-2026-11.md) and must be checked, with a source each, before publishing (plans/site.md 8.5); fill marks a cell not checked at all. Values: yes, partial, no, unknown (no reliable data), fill. Row names and notes are in messages (compare_row_<id>, compare_note_<key>). Marks: own (Prostir's icon), mono (a monogram: the brand asks for written consent to use its logo), logo (the brand rules allow it; a dashed slot until the file is added).",
+	"_about": "The comparison table. DRAFT: the cells come from research dated 2026-11-19 (plans/research-competitors-2026-11.md) and must be checked, with a source each, before publishing (plans/site.md 8.5); scripts/compare-check.js checks the shape and, once draft is false, that every cell of another product has its source. A cell is a value, [value, note] or {\"v\": value, \"note\": key, \"src\": address}. Values: yes, partial, no, unknown (no reliable data), fill (not checked at all). Rows include where the others are ahead: the home page takes both from here (top rows Prostir wins, rows it loses). Row names and notes are in messages (compare_row_<id>, compare_note_<key>). Marks: own (Prostir's icon), mono (a monogram: the brand asks for written consent to use its logo), logo (the brand rules allow it; a dashed slot until the file is added).",
 	"draft": true,
 	"products": [
 		{ "id": "prostir", "name": "Prostir", "mark": "own" },
@@ -21,6 +21,11 @@
 		{ "id": "novr", "cells": ["yes", "yes", "yes", "yes", ["no", "needs_runtime"]] },
 		{ "id": "cable", "cells": [["partial", "developer_mode"], ["partial", "beta_developer_mode"], ["partial", "beta"], "no", "fill"] },
 		{ "id": "winmac", "cells": ["no", "yes", "yes", "yes", "no"] },
-		{ "id": "store", "cells": ["no", "yes", "yes", ["yes", "built_in"], "no"] }
+		{ "id": "store", "cells": ["no", "yes", "yes", ["yes", "built_in"], "no"] },
+		{ "id": "gnome", "cells": [["no", "planned"], { "v": "yes", "note": "gnome_wayland", "src": "https://immersed.com/faq" }, { "v": "no", "src": "https://www.vrdesktop.net/" }, "no", "fill"] },
+		{ "id": "laptop", "cells": ["yes", { "v": "yes", "src": "https://immersed.com/faq" }, { "v": "yes", "src": "https://www.vrdesktop.net/" }, { "v": "no", "note": "goes_dark", "src": "https://www.uploadvr.com/quest-will-automatically-extend-windows-11-laptops/" }, "fill"] },
+		{ "id": "direct", "cells": ["no", { "v": "yes", "note": "wifi_direct", "src": "https://immersed.helpscoutdocs.com/category/13-connecting-screens-latency" }, { "v": "no", "src": "https://www.vrdesktop.net/" }, "no", "fill"] },
+		{ "id": "keyboard", "cells": [["partial", "manual_rect"], { "v": "partial", "note": "two_keyboards", "src": "https://uploadvr.com/immersed-adds-passthrough-portals-tracked-keyboards/" }, { "v": "yes", "src": "https://www.uploadvr.com/virtual-desktop-desk-passthrough-reduced-latency-first-class-environment/" }, "yes", "fill"] },
+		{ "id": "headsets", "cells": [["partial", "test_builds"], { "v": "yes", "src": "https://store-global.picoxr.com/global/detail/1/7108618501144739846" }, { "v": "yes", "src": "https://www.vrdesktop.net/" }, "no", "fill"] }
 	]
 }

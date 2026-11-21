@@ -15,7 +15,7 @@
 
 	let { checked, page }: Props = $props();
 	const issue = $derived(
-		`https://github.com/OlexiyOdarchuk/prostir/issues/new?title=${encodeURIComponent(`Comparison correction: ${page}`)}`
+		`https://github.com/OlexiyOdarchuk/prostir/issues/new?template=comparison-correction.yml&title=${encodeURIComponent(`Comparison correction: ${page}`)}`
 	);
 </script>
 
