@@ -71,6 +71,8 @@
 	const pairs = (g) => all('[role=tab]', g).map((tab) => ({ tab, panel: document.getElementById(tab.getAttribute('aria-controls') ?? '') }));
 	/** @param {string | null} os @param {boolean} remember */
 	const pick = (os, remember) => {
+		/** @type {[HTMLElement, HTMLElement][]} the chosen tab of each row */
+		const chosenTabs = [];
 		for (const g of groups) {
 			const list = pairs(g);
 			const has = (/** @type {string | null | undefined} */ x) => list.some((p) => p.panel?.dataset.os === x);
@@ -80,16 +82,19 @@
 				if (panel) panel.hidden = !on;
 				tab.setAttribute('aria-selected', String(on));
 				tab.tabIndex = on ? 0 : -1;
-				// Scroll the row (not the page) so the chosen tab is in sight.
-				const row = tab.parentElement;
-				if (on && row) {
-					const t = tab.getBoundingClientRect();
-					const r = row.getBoundingClientRect();
-					if (t.left < r.left) row.scrollLeft += t.left - r.left - 24;
-					else if (t.right > r.right) row.scrollLeft += t.right - r.right + 24;
-				}
+				if (on && tab.parentElement) chosenTabs.push([tab, tab.parentElement]);
 			}
 		}
+		// Scroll each row (not the page) so its chosen tab is in sight: once the frame is
+		// drawn, all the measuring first, then all the scrolling (one layout, not one per tab).
+		requestAnimationFrame(() => {
+			const moves = chosenTabs.map(([tab, row]) => {
+				const t = tab.getBoundingClientRect();
+				const r = row.getBoundingClientRect();
+				return /** @type {const} */ ([row, t.left < r.left ? t.left - r.left - 24 : t.right > r.right ? t.right - r.right + 24 : 0]);
+			});
+			for (const [row, by] of moves) if (by) row.scrollLeft += by;
+		});
 		if (os && chips.some((c) => c.dataset.osChip === os)) {
 			for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.osChip === os));
 			for (const code of all('code[data-variants]')) {
