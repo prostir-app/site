@@ -2,6 +2,7 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"meta_language_name": "English",
 	"meta_og_locale": "en_US",
+	"meta_script": "latin",
 	"meta_status": "full",
 
 	"skip_to_content": "Skip to content",

@@ -18,8 +18,6 @@
 	import type { SectionKey } from '#lib/site/nav.ts';
 	import enhanceUrl from './enhance.js?url';
 	import sceneUrl from './scene.js?url';
-	import fontUrl from './fonts/commissioner-latin-wght-normal.woff2?url';
-	import fontCyrUrl from './fonts/commissioner-cyrillic-wght-normal.woff2?url';
 	import monoUrl from './fonts/noto-sans-mono-latin-400-normal.woff2?url';
 	import SkipLink from './SkipLink.svelte';
 	import Header from './Header.svelte';
@@ -57,9 +55,11 @@
 	const canonical = $derived(addressIn(path, fallback ? baseLocale : locale));
 	const fullTitle = $derived(title.includes('Prostir') ? title : `${title}: Prostir`);
 	// The fonts the first screen draws with, fetched at once, so the page is laid out once
-	// instead of again when each font arrives. A page in a Cyrillic language needs both
-	// scripts (names like Prostir and Wi-Fi are Latin).
-	const fonts = [...(locale === 'uk' ? [fontCyrUrl] : []), fontUrl, monoUrl];
+	// instead of again when each font arrives: the alphabet of the language (meta_script
+	// in its messages) and Latin, which every page has (names like Prostir and Wi-Fi).
+	const text = import.meta.glob<string>('./fonts/commissioner-*-wght-normal.woff2', { eager: true, query: '?url', import: 'default' });
+	const font = (script: string) => text[`./fonts/commissioner-${script}-wght-normal.woff2`];
+	const fonts = [...new Set([font(m.meta_script()), font('latin')])].filter((f) => f !== undefined).concat(monoUrl);
 </script>
 
 <svelte:head>

@@ -4,13 +4,15 @@
 // edited by hand, and checks that each file describes itself:
 //   meta_language_name   the language's own name ("Українська")
 //   meta_og_locale       for Open Graph ("uk_UA")
+//   meta_script          the alphabet beside Latin its text needs ("cyrillic"), or "latin":
+//                        the page fetches that font first (src/lib/ui/fonts/)
 //   meta_status          "full" (checked to be complete) or "partial"
 //
 // SITE_PSEUDO=1 adds the pseudo language xx: every English string in brackets and
 // longer, the pages too (content/xx/, a copy of English that scripts/markdown.js puts in
 // brackets). It is never published; a page under /xx/ shows any text that is written
 // in the code instead of coming from messages or content (scripts/pseudo-check.js).
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 export const BASE = 'en';
 export const PSEUDO = 'xx';
@@ -57,6 +59,7 @@ function writePseudo() {
 	for (const [key, value] of Object.entries(en)) {
 		if (key === '$schema') xx[key] = value;
 		else if (key === 'meta_og_locale') xx[key] = 'en_XA';
+		else if (key === 'meta_script') xx[key] = value;
 		else if (key === 'meta_status') xx[key] = 'partial';
 		else xx[key] = pseudoValue(value);
 	}
@@ -84,8 +87,12 @@ export function prepareLocales() {
 	const problems = [];
 	for (const code of locales) {
 		const m = readMessages(code);
-		for (const key of ['meta_language_name', 'meta_og_locale', 'meta_status']) {
+		for (const key of ['meta_language_name', 'meta_og_locale', 'meta_script', 'meta_status']) {
 			if (typeof m[key] !== 'string' || m[key] === '') problems.push(`messages/${code}.json: ${key} is missing`);
+		}
+		const font = new URL(`../src/lib/ui/fonts/commissioner-${m.meta_script}-wght-normal.woff2`, import.meta.url);
+		if (typeof m.meta_script === 'string' && !existsSync(font)) {
+			problems.push(`messages/${code}.json: no font for meta_script "${m.meta_script}" (src/lib/ui/fonts/commissioner-${m.meta_script}-wght-normal.woff2)`);
 		}
 		if (m.meta_status !== 'full' && m.meta_status !== 'partial') {
 			problems.push(`messages/${code}.json: meta_status is "full" or "partial"`);
