@@ -108,7 +108,7 @@
 		const list = /** @type {HTMLElement | null} */ (g.querySelector('[role=tablist]'));
 		const items = pairs(g);
 		if (!list || items.some((p) => !p.panel)) continue;
-		const back = getComputedStyle(g).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+		const back = document.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
 		items.forEach(({ tab, panel }, i) => {
 			panel?.setAttribute('role', 'tabpanel');
 			panel?.setAttribute('aria-labelledby', tab.id);
@@ -199,7 +199,12 @@
 		});
 	}
 	const map = /** @type {HTMLDialogElement | null} */ (document.getElementById('pagemap'));
-	for (const b of all('[data-open-map]')) b.addEventListener('click', () => map?.showModal());
+	for (const b of all('[data-open-map]'))
+		b.addEventListener('click', (e) => {
+			// a link to the sections in the footer without the script; the site map with it
+			e.preventDefault();
+			map?.showModal();
+		});
 	map?.addEventListener('click', (e) => {
 		if (/** @type {HTMLElement} */ (e.target).closest('a')) map.close();
 	});

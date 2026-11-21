@@ -11,12 +11,17 @@
 	const tag = $derived(`h${tabs.level()}`);
 </script>
 
-<div class="panel" id={tabs.panelId(os)} data-os={os}>
+<div class="panel" id={tabs.panelId(os)} data-os={os} data-shown={tabs.shown() === os ? '' : undefined}>
 	<svelte:element this={tag} class="heading" translate={item?.own ? 'no' : undefined}>{item?.label ?? os}</svelte:element>
 	{@render children()}
 </div>
 
 <style>
+	/* With the script the tabs show one system: the others are hidden from the first paint,
+	   not laid out and then hidden (a long page laid out twice). Without it, all show. */
+	:global(html.js) :global([data-os-tabs]:not([data-ready])) .panel:not([data-shown]) {
+		display: none;
+	}
 	.panel > :global(:last-child) {
 		margin-bottom: 0;
 	}
@@ -27,8 +32,9 @@
 		margin: var(--space-5) 0 var(--space-1);
 		font-size: 1.05em;
 	}
-	/* With tabs, the selected tab names the panel; the heading stays for screen readers. */
-	:global([data-os-tabs][data-ready]) .heading {
+	/* With tabs (the script), the selected tab names the panel; the heading stays for
+	   screen readers. */
+	:global(html.js) .heading {
 		position: absolute;
 		width: 1px;
 		height: 1px;

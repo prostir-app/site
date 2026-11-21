@@ -1,7 +1,11 @@
-<!-- The bottom of every page: licence, the few links that belong everywhere, the trademark line and the palette. -->
+<!--
+	The bottom of every page: the sections (where the phone's "All" leads without the
+	script), licence, the few links that belong everywhere, the trademark line and the
+	palette.
+-->
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
-	import { REPO } from '#lib/site/nav.ts';
+	import { REPO, SECTIONS } from '#lib/site/nav.ts';
 	import { href } from '#lib/site/href.ts';
 	import Icon from './Icon.svelte';
 	import PaletteSwitch from './PaletteSwitch.svelte';
@@ -10,6 +14,11 @@
 <footer class="footer" data-pagefind-ignore>
 	<div class="inner">
 		<div class="text">
+			<nav id="sections" aria-label={m.nav_all()}>
+				<ul class="links">
+					{#each SECTIONS as s (s.key)}<li><a href={href(s.path)}>{s.label()}</a></li>{/each}
+				</ul>
+			</nav>
 			<p>{m.footer_licence()}</p>
 			<ul class="links">
 				<li><a href="https://prostir.ishawyha.dev/privacy.html">{m.privacy_policy()}</a></li>

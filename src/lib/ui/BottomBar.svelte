@@ -1,6 +1,7 @@
 <!--
-	On a phone or a tablet, the places people need in thumb reach: Install (the main action), Compare,
-	Help and "All" (the site map; it needs the script, so without it the bar has three).
+	On a phone or a tablet, the places people need in thumb reach: Install (the main
+	action), Compare, Help and "All": the site map, or without the script the sections in
+	the footer.
 -->
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
@@ -18,7 +19,7 @@
 			{#if s.icon}<Icon name={s.icon} />{/if}<span>{(s.short ?? s.label)()}</span>
 		</a>
 	{/each}
-	<button type="button" data-open-map data-needs-js><Icon name="map" /><span>{m.nav_all_short()}</span></button>
+	<a href="#sections" data-open-map><Icon name="map" /><span>{m.nav_all_short()}</span></a>
 </nav>
 
 <style>
@@ -38,11 +39,7 @@
 			background: var(--color-surface);
 			border-top: var(--stroke) solid var(--color-border);
 		}
-		:global(html:not(.js)) .bar {
-			grid-template-columns: 1.4fr 1fr 1fr;
-		}
-		a,
-		button {
+		a {
 			display: flex;
 			flex-direction: column;
 			align-items: center;

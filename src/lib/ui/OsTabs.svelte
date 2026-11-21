@@ -22,6 +22,8 @@
 		panelId: (os: string) => string;
 		items: () => OsItem[];
 		level: () => 2 | 3 | 4;
+		/** The system shown before the visitor picks one. */
+		shown: () => string | undefined;
 	}
 	export const OS_TABS = Symbol('os-tabs');
 </script>
@@ -45,7 +47,7 @@
 	const uid = $props.id();
 	const panelId = (os: string) => (anchors ? os : `${uid}-${os}`);
 
-	setContext<OsTabsContext>(OS_TABS, { panelId, items: () => items, level: () => level });
+	setContext<OsTabsContext>(OS_TABS, { panelId, items: () => items, level: () => level, shown: () => initial ?? items[0]?.id });
 </script>
 
 <div class="os-tabs" data-os-tabs data-initial={initial}>
@@ -81,7 +83,9 @@
 		overscroll-behavior-inline: contain;
 		scrollbar-width: thin;
 	}
-	.list[hidden] {
+	/* the row is drawn from the first paint when the script will make it work, so the
+	   page does not move when it does */
+	.list[hidden]:not(:global(html.js) .list) {
 		display: none;
 	}
 	[role='tab'] {
