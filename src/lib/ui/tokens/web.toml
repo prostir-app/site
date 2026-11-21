@@ -13,6 +13,8 @@ mono = "Noto Sans Mono"
 body = 380
 medium = 500
 strong = 600
+# a monitor's name in its frame and caption, as in the headset
+label = 620
 heading = 650
 display = 680
 
@@ -51,6 +53,12 @@ small = [0.875, 0.9375]
 body = [1, 1.0625]
 lead = [1, 1.12]
 h3 = [1.05, 1.1]
+# the title of a card or a panel
+title = [1.25, 1.45]
+# the letters of a product without its logo (a monogram)
+mark = [0.6875, 0.6875]
+# the big label of a small monitor on a phone
+face = [2.875, 2.875]
 h2 = [1.5, 1.95]
 h1 = [1.85, 2.75]
 hero = [1.6, 2.5]

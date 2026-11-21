@@ -66,14 +66,14 @@
 		background: var(--color-control);
 		color: var(--color-text);
 		font-weight: var(--weight-heading);
-		font-size: 0.9375rem;
+		font-size: var(--text-small);
 	}
 	.prose > :global(table:not([class])) {
 		width: 100%;
 		max-width: 38.75rem;
 		margin: 0 0 var(--space-4);
 		border-collapse: collapse;
-		font-size: 0.97rem;
+		font-size: var(--text-body);
 	}
 	.prose > :global(table:not([class])) :global(:is(th, td)) {
 		padding: var(--space-3) var(--space-4) var(--space-3) 0;

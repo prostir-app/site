@@ -33,7 +33,7 @@
 	}
 	.state {
 		color: var(--color-text-muted);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		text-align: end;
 	}
 </style>

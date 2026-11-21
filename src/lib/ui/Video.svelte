@@ -61,7 +61,7 @@
 		background: var(--color-accent);
 		color: var(--color-accent-text);
 		font-weight: var(--weight-strong);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 	}
 	.video :global(video) {
 		width: 100%;

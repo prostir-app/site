@@ -44,7 +44,7 @@
 		border-color: var(--color-control-border);
 	}
 	span {
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 	}
 	strong {

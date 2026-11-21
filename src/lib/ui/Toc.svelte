@@ -45,12 +45,12 @@
 		position: sticky;
 		top: 5.25rem;
 		align-self: start;
-		font-size: 0.9375rem;
+		font-size: var(--text-small);
 	}
 	.title {
 		margin: 0 0 var(--space-2);
 		color: var(--color-text-muted);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 	}
 	ul {
 		margin: 0;
@@ -75,7 +75,7 @@
 	}
 	.sub a {
 		padding-inline-start: var(--space-6);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 	}
 	.side a:global([aria-current='true']) {

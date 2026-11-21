@@ -110,7 +110,7 @@
 		align-items: center;
 		padding: var(--space-5) var(--space-6);
 		font-weight: var(--weight-strong);
-		font-size: 1.08rem;
+		font-size: var(--text-h3);
 		line-height: 1.35;
 	}
 	.big .icon-box {

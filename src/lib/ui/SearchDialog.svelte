@@ -68,7 +68,7 @@
 		background: transparent;
 		color: var(--color-text);
 		font: inherit;
-		font-size: 1.125rem;
+		font-size: var(--text-h3);
 	}
 	/* The field's underline (above) is its focus mark. */
 	input:focus-visible {
@@ -88,7 +88,7 @@
 	.state {
 		margin: 0;
 		padding: var(--space-3) var(--space-5);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 	}
 	.results {
@@ -115,7 +115,7 @@
 	}
 	.results :global(span) {
 		display: block;
-		font-size: 0.9rem;
+		font-size: var(--text-small);
 		line-height: var(--line-tight);
 		color: var(--color-text-muted);
 	}

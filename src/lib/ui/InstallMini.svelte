@@ -39,7 +39,7 @@
 		background: var(--color-background);
 		color: var(--color-text);
 		font: inherit;
-		font-size: 0.85rem;
+		font-size: var(--text-small);
 		cursor: pointer;
 	}
 	.chip[aria-pressed='true'] {

@@ -89,20 +89,20 @@
 		min-height: 2.75rem;
 		padding: 0 var(--space-3);
 		border-bottom: var(--stroke) solid var(--color-border);
-		font-size: 0.8125rem;
+		font-size: var(--text-xs);
 	}
 	.name {
-		font-weight: 620;
+		font-weight: var(--weight-label);
 	}
 	.size {
 		margin-inline-start: auto;
 		color: var(--color-text-muted);
-		font-size: 0.78rem;
+		font-size: var(--text-xs);
 		white-space: nowrap;
 	}
 	.body {
 		padding: var(--space-3) var(--space-4) var(--space-4);
-		font-size: 0.9rem;
+		font-size: var(--text-small);
 		line-height: var(--line-tight);
 	}
 	.photo .body {
@@ -165,7 +165,7 @@
 		background: var(--color-surface);
 		color: var(--color-text);
 		font: inherit;
-		font-size: 2.875rem;
+		font-size: var(--text-face);
 		font-weight: var(--weight-heading);
 		line-height: 1.1;
 		text-align: center;

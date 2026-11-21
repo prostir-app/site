@@ -72,7 +72,7 @@
 		gap: var(--space-3);
 		min-height: 2.75rem;
 		color: var(--color-text);
-		font-size: 1.125rem;
+		font-size: var(--text-h3);
 		font-weight: var(--weight-heading);
 		text-decoration: none;
 	}
@@ -93,7 +93,7 @@
 		padding: 0 var(--space-3);
 		border-radius: var(--radius);
 		color: var(--color-text);
-		font-size: 0.97rem;
+		font-size: var(--text-body);
 		font-weight: var(--weight-medium);
 		text-decoration: none;
 	}
@@ -123,7 +123,7 @@
 		background: transparent;
 		color: var(--color-text);
 		font: inherit;
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		font-weight: var(--weight-strong);
 		text-decoration: none;
 		cursor: pointer;

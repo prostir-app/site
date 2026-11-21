@@ -33,7 +33,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: 0.9rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 	}
 	li {

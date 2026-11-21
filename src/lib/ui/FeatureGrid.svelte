@@ -61,11 +61,11 @@
 		align-items: center;
 		gap: var(--space-2);
 		margin-bottom: var(--space-2);
-		font-size: 1.05rem;
+		font-size: var(--text-h3);
 	}
 	p {
 		color: var(--color-text-muted);
-		font-size: 0.97rem;
+		font-size: var(--text-body);
 		line-height: 1.55;
 	}
 	.tag {
@@ -76,7 +76,7 @@
 		border: var(--stroke) solid var(--color-control-border);
 		border-radius: var(--radius-small);
 		color: var(--color-text-muted);
-		font-size: 0.78rem;
+		font-size: var(--text-xs);
 		font-weight: var(--weight-strong);
 	}
 	@media (max-width: 59.9375rem) {

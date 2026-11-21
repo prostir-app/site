@@ -21,7 +21,7 @@
 		color: var(--color-text-muted);
 	}
 	.name {
-		font-weight: 620;
+		font-weight: var(--weight-label);
 	}
 	.size {
 		color: var(--color-text-muted);

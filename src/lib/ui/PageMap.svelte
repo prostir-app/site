@@ -106,7 +106,7 @@
 	}
 	h2 {
 		margin: 0;
-		font-size: 1.25rem;
+		font-size: var(--text-title);
 	}
 	.close {
 		display: inline-flex;
@@ -133,7 +133,7 @@
 	}
 	h3 {
 		margin: var(--space-3) 0 0.375rem;
-		font-size: 0.9375rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 		font-weight: var(--weight-strong);
 	}
@@ -159,6 +159,6 @@
 		color: var(--color-text-muted);
 	}
 	.tag {
-		font-size: 0.75rem;
+		font-size: var(--text-xs);
 	}
 </style>

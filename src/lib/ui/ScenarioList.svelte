@@ -39,7 +39,7 @@
 	}
 	h3 {
 		margin-bottom: var(--space-2);
-		font-size: 1.12rem;
+		font-size: var(--text-lead);
 	}
 	p {
 		max-width: 52ch;

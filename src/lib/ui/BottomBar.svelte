@@ -51,7 +51,7 @@
 			background: transparent;
 			color: var(--color-text);
 			font: inherit;
-			font-size: 0.75rem;
+			font-size: var(--text-xs);
 			font-weight: var(--weight-strong);
 			text-decoration: none;
 			cursor: pointer;
@@ -64,7 +64,7 @@
 			gap: 0.375rem;
 			background: var(--color-accent);
 			color: var(--color-accent-text);
-			font-size: 0.85rem;
+			font-size: var(--text-small);
 		}
 		/* The page stays readable above the bar. */
 		:global(body) {

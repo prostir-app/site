@@ -82,7 +82,7 @@
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.97rem;
+		font-size: var(--text-body);
 	}
 	caption {
 		padding-bottom: var(--space-2);

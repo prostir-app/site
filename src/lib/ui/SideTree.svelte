@@ -43,14 +43,14 @@
 		align-self: start;
 		max-height: calc(100vh - 6.25rem);
 		overflow: auto;
-		font-size: 0.9375rem;
+		font-size: var(--text-small);
 	}
 	.toggle {
 		display: none;
 	}
 	.group {
 		margin: 0 0 var(--space-2);
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		font-weight: var(--weight-heading);
 		color: var(--color-text-muted);
 	}
@@ -89,7 +89,7 @@
 		color: var(--color-text-muted);
 	}
 	.tag {
-		font-size: 0.75rem;
+		font-size: var(--text-xs);
 		color: var(--color-text-muted);
 	}
 	@media (max-width: 59.9375rem) {

@@ -120,7 +120,7 @@
 	.lead {
 		max-width: 62ch;
 		margin-bottom: var(--space-5);
-		font-size: 1.04rem;
+		font-size: var(--text-body);
 		color: var(--color-text-muted);
 	}
 	.actions {
@@ -130,7 +130,7 @@
 	}
 	.facts {
 		margin: var(--space-4) 0 0;
-		font-size: 0.9rem;
+		font-size: var(--text-small);
 		color: var(--color-text-muted);
 	}
 	.view {
@@ -181,8 +181,8 @@
 		background: transparent;
 		color: var(--color-text);
 		font: inherit;
-		font-size: 0.9rem;
-		font-weight: 560;
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
 		cursor: pointer;
 	}
 	.vbtn:hover {
@@ -239,11 +239,11 @@
 			box-shadow: none;
 		}
 		h1 {
-			font-size: 1.6rem;
+			font-size: var(--text-hero);
 		}
 		.lead {
 			margin-bottom: var(--space-4);
-			font-size: 0.97rem;
+			font-size: var(--text-body);
 		}
 		/* one action on a phone: the second one and the facts are further down */
 		.actions :global(.ghost),
@@ -262,7 +262,7 @@
 		}
 		.vbtn {
 			padding: 0 var(--space-2);
-			font-size: 0.85rem;
+			font-size: var(--text-small);
 		}
 		.quiet {
 			display: none;

@@ -85,7 +85,7 @@
 		margin: 0;
 		padding: 0.875rem;
 		overflow-x: auto;
-		font-size: 0.875rem;
+		font-size: var(--text-small);
 		line-height: 1.6;
 		tab-size: 4;
 	}
@@ -96,7 +96,7 @@
 	.compact pre {
 		max-height: 10.5em;
 		padding: var(--space-3);
-		font-size: 0.8125rem;
+		font-size: var(--text-xs);
 	}
 	.compact .bar {
 		min-height: 2.5rem;

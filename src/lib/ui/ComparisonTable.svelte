@@ -111,7 +111,7 @@
 		min-width: 47.5rem;
 		border-collapse: separate;
 		border-spacing: 0;
-		font-size: 0.9375rem;
+		font-size: var(--text-small);
 	}
 	th,
 	td {
@@ -165,7 +165,7 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 7px;
-		font-size: 0.75rem;
+		font-size: var(--text-xs);
 		font-weight: var(--weight-strong);
 	}
 	.mono {
@@ -176,7 +176,7 @@
 		width: 2.75rem;
 		border: 1.5px dashed var(--color-control-border);
 		color: var(--color-text-muted);
-		font-size: 0.6875rem;
+		font-size: var(--text-mark);
 		font-weight: var(--weight-medium);
 	}
 

@@ -52,7 +52,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
-		font-size: 1.45rem;
+		font-size: var(--text-title);
 	}
 	.text {
 		max-width: 52ch;

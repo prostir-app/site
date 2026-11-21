@@ -30,7 +30,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
-		font-size: 1.35rem;
+		font-size: var(--text-title);
 	}
 	.panel :global(p) {
 		max-width: var(--width-measure);
