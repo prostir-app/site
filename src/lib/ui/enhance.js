@@ -42,6 +42,14 @@
 				if (panel) panel.hidden = !on;
 				tab.setAttribute('aria-selected', String(on));
 				tab.tabIndex = on ? 0 : -1;
+				// Scroll the row (not the page) so the chosen tab is in sight.
+				const row = tab.parentElement;
+				if (on && row) {
+					const t = tab.getBoundingClientRect();
+					const r = row.getBoundingClientRect();
+					if (t.left < r.left) row.scrollLeft += t.left - r.left - 24;
+					else if (t.right > r.right) row.scrollLeft += t.right - r.right + 24;
+				}
 			}
 		}
 		if (remember && os) store.set(OS_KEY, os);

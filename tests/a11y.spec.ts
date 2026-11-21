@@ -151,6 +151,25 @@ test.describe('components', () => {
 		}
 	});
 
+	test('on a phone the tabs are one row that scrolls to the chosen one', async ({ browser }) => {
+		const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+		const page = await context.newPage();
+		await page.goto(`${KIT}#nix`);
+		const list = page.locator('[data-os-tabs]').first().getByRole('tablist');
+		const tabs = list.getByRole('tab');
+		const tops = await tabs.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+		expect(new Set(tops).size).toBe(1);
+		expect(await list.evaluate((l) => l.scrollWidth > l.clientWidth)).toBe(true);
+		await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+		const inside = await tabs.last().evaluate((t) => {
+			const a = t.getBoundingClientRect();
+			const b = (t.parentElement as HTMLElement).getBoundingClientRect();
+			return a.left >= b.left && a.right <= b.right;
+		});
+		expect(inside).toBe(true);
+		await context.close();
+	});
+
 	test('a link ending in #fedora opens Fedora', async ({ page }) => {
 		await page.goto(`${KIT}#fedora`);
 		const group = page.locator('[data-os-tabs]').first();

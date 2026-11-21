@@ -60,16 +60,25 @@
 	.os-tabs {
 		margin-block: var(--space-l);
 	}
+	/* One row. When the systems do not fit, the row scrolls sideways and the cut edge of
+	   the next tab shows there is more. The padding keeps the focus ring inside the box
+	   that scrolls. */
 	.list {
 		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-xs);
-		margin-block-end: var(--space-s);
+		margin: calc(-1 * var(--space-2xs));
+		margin-block-end: var(--space-xs);
+		padding: var(--space-2xs);
+		overflow-x: auto;
+		overscroll-behavior-inline: contain;
+		scrollbar-width: thin;
 	}
 	.list[hidden] {
 		display: none;
 	}
 	[role='tab'] {
+		flex: none;
+		white-space: nowrap;
 		min-height: 2.5rem;
 		padding: var(--space-2xs) var(--space-m);
 		border: var(--stroke) solid var(--color-control-border);
