@@ -1,5 +1,5 @@
 <!--
-	On a phone, the places people need in thumb reach: Install (the main action), Compare,
+	On a phone or a tablet, the places people need in thumb reach: Install (the main action), Compare,
 	Help and "All" (the site map; it needs the script, so without it the bar has three).
 -->
 <script lang="ts">
@@ -25,7 +25,7 @@
 	.bar {
 		display: none;
 	}
-	@media (max-width: 47.4375rem) {
+	@media (max-width: 62.4375rem) {
 		.bar {
 			position: fixed;
 			z-index: 50;
@@ -34,7 +34,7 @@
 			display: grid;
 			grid-template-columns: 1.4fr 1fr 1fr 1fr;
 			gap: 0.375rem;
-			padding: var(--space-2) 0.625rem calc(var(--space-2) + env(safe-area-inset-bottom));
+			padding: var(--space-2) max(0.625rem, calc(50% - 20rem)) calc(var(--space-2) + env(safe-area-inset-bottom));
 			background: var(--color-surface);
 			border-top: var(--stroke) solid var(--color-border);
 		}

@@ -1,7 +1,7 @@
 <!--
 	The top bar, sticky: the app's name as a link home, the five sections (the current one
-	underlined), then search, language, theme and the code on GitHub. On a phone the
-	sections move to the bottom bar and the tools keep only their icons.
+	underlined), then search, language, theme and the code on GitHub. On a tablet or a
+	phone the sections move to the bottom bar; on a phone the tools keep only their icons.
 -->
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
@@ -147,7 +147,8 @@
 			clip-path: inset(50%);
 		}
 	}
-	@media (max-width: 62.4375rem) {
+	/* The sections need about 56rem in Ukrainian; below that they go to the bottom bar. */
+	@media (max-width: 67.4375rem) {
 		.search .text {
 			position: absolute;
 			width: 1px;
@@ -156,15 +157,17 @@
 			clip-path: inset(50%);
 		}
 	}
-	@media (max-width: 47.4375rem) {
-		.inner {
-			gap: var(--space-2);
-		}
+	@media (max-width: 62.4375rem) {
 		.brand {
 			margin-inline-end: auto;
 		}
 		.sections {
 			display: none;
+		}
+	}
+	@media (max-width: 47.4375rem) {
+		.inner {
+			gap: var(--space-2);
 		}
 		.search {
 			border: 0;
