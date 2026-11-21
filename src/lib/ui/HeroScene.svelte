@@ -13,6 +13,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Icon from './Icon.svelte';
 	import skyUrl from './sky.js?url';
+	import handsUrl from './scene-hands.js?url';
 
 	interface Props {
 		heading: string;
@@ -32,7 +33,7 @@
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
-	<div class="scene" data-scene data-sky={skyUrl}>
+	<div class="scene" data-scene data-sky={skyUrl} data-hands={handsUrl}>
 		<div class="panel" data-panel>
 			<h1 id="hero-title">{heading}</h1>
 			<p class="lead">{lead}</p>

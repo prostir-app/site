@@ -30,6 +30,8 @@ for (const path of [...files(join(ROOT, 'src')), join(ROOT, 'src/app.html')]) {
 	// --x: in a stylesheet or a style attribute; setProperty('--x'; style:--x
 	for (const m of text.matchAll(/(?:^|[\s;{"'])--([\w-]+)\s*:/gm)) defined.add(m[1]);
 	for (const m of text.matchAll(/setProperty\(\s*['"`]--([\w-]+)/g)) defined.add(m[1]);
+	// a helper that sets one: css(el, '--x', value)
+	for (const m of text.matchAll(/\bcss\(\s*[\w.]+,\s*['"`]--([\w-]+)/g)) defined.add(m[1]);
 	for (const m of text.matchAll(/style:--([\w-]+)/g)) defined.add(m[1]);
 }
 
