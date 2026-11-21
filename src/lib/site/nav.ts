@@ -1,7 +1,11 @@
 // The site's navigation: the five sections of the header, the tree of the docs pages,
 // and the pages that are planned but not written (shown as such, never as links).
 import { m } from '#lib/paraglide/messages.js';
+import type { Locale } from '#lib/paraglide/runtime.js';
 import type { IconName } from '#lib/ui/Icon.svelte';
+
+/** A message: the page's language, or the one asked for. */
+type Words = (inputs?: Record<string, never>, options?: { locale?: Locale }) => string;
 
 export type SectionKey = 'install' | 'guides' | 'compare' | 'help' | 'dev';
 
@@ -9,9 +13,9 @@ export interface Section {
 	key: SectionKey;
 	/** The English path of the section's first page. */
 	path: string;
-	label: () => string;
+	label: Words;
 	/** A shorter label for the phone's bottom bar. */
-	short?: () => string;
+	short?: Words;
 	icon?: IconName;
 }
 

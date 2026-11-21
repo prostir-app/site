@@ -21,6 +21,13 @@ export interface SitePage {
 
 const ROUTES: readonly SitePage[] = [
 	{
+		// The page for an address that does not exist (404.html), in every language at once.
+		path: '/404/',
+		translated: 'messages',
+		index: false,
+		sources: ['src/routes/404/+page.svelte']
+	},
+	{
 		// The component gallery; its sample texts are in English only.
 		path: '/_kit/',
 		translated: [baseLocale],

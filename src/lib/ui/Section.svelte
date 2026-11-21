@@ -11,13 +11,15 @@
 		title: string;
 		intro?: string;
 		cap?: readonly [string, string];
+		/** The language of the part, when it is not the page's. */
+		lang?: string;
 		children: Snippet;
 	}
 
-	let { id, title, intro, cap, children }: Props = $props();
+	let { id, title, intro, cap, lang, children }: Props = $props();
 </script>
 
-<section {id} aria-labelledby="{id}-title">
+<section {id} {lang} aria-labelledby="{id}-title">
 	<div class="head">
 		{#if cap}<MonitorCap name={cap[0]} size={cap[1]} />{/if}
 		<h2 id="{id}-title">{title}</h2>

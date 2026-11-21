@@ -4,7 +4,7 @@ section: compare
 title: Virtual monitor apps compared
 nav_title: Comparison
 seo_title: Prostir vs Immersed, Virtual Desktop, Meta Virtual Display and WayVR
-description: "Virtual monitor apps for VR headsets compared: what works on %os%, what is free, what is open source, with Immersed, Virtual Desktop, Meta and WayVR."
+description: "Virtual monitor apps for VR headsets compared: what works on %os%, what is free and open source. Immersed, Virtual Desktop, Meta Virtual Display, WayVR."
 lead: This comparison covers using a headset as extra monitors for your own computer. Social rooms and game streaming are not covered.
 cap: [Prostir-3, 3440 × 1440]
 ---

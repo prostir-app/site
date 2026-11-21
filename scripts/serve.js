@@ -41,7 +41,12 @@ createServer((req, res) => {
 		file = join(file, 'index.html');
 	}
 	if (!existsSync(file)) {
-		res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+		// as GitHub Pages: the site's 404.html when there is one
+		const page = join(root, '404.html');
+		if (existsSync(page)) {
+			res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+			createReadStream(page).pipe(res);
+		} else res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
 		return;
 	}
 	res.writeHead(200, { 'content-type': TYPES[/** @type {keyof typeof TYPES} */ (extname(file))] ?? 'application/octet-stream' });

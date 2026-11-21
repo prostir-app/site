@@ -9,7 +9,7 @@
 // meta tag: everything from the site itself, no third parties, the search's WebAssembly,
 // and the page's own inline scripts (the theme before the first paint) by their hash.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { minify } from 'vite';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +28,23 @@ if (process.env.SITE_MODE === 'publish') {
 	const dirs = ['', ...readdirSync(build, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)];
 	for (const dir of dirs) rmSync(join(build, dir, '_kit'), { recursive: true, force: true });
 	console.log('postbuild: /_kit/ left out of the published site');
+}
+
+// The page for a missing address is /404.html on GitHub Pages; it is not a page of its own.
+try {
+	renameSync(join(build, '404/index.html'), join(build, '404.html'));
+	rmSync(join(build, '404'), { recursive: true });
+} catch {
+	/* built without it */
+}
+
+// The pseudo language's titles are longer on purpose (never published): html-validate
+// reads this file for the pages under build/xx/ only.
+try {
+	if (statSync(join(build, 'xx')).isDirectory())
+		writeFileSync(join(build, 'xx/.htmlvalidate.json'), `${JSON.stringify({ rules: { 'long-title': 'off' } }, null, '\t')}\n`);
+} catch {
+	/* no pseudo language in this build */
 }
 
 // Scripts the pages name, then the scripts those name, until nothing new turns up.

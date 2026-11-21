@@ -3,8 +3,8 @@ kind: wide
 section: compare
 title: Порівняння програм для віртуальних моніторів
 nav_title: Порівняння
-seo_title: "Prostir, Immersed, Virtual Desktop, Meta і WayVR: порівняння"
-description: "Порівняння програм для віртуальних моніторів у VR-шоломі: що працює на %os%, що безкоштовно, що з відкритим кодом, разом з Immersed, Virtual Desktop, Meta і WayVR."
+seo_title: "Prostir проти Immersed, Virtual Desktop, Meta Virtual Display і WayVR"
+description: "Програми віртуальних моніторів для VR-шолома поруч: що працює на %os%, що безкоштовне й відкрите. Immersed, Virtual Desktop, Meta Virtual Display, WayVR."
 lead: Тут порівнюється робота з власним комп’ютером на віртуальних моніторах у шоломі. Спільні кімнати й потокові ігри сюди не входять.
 cap: [Prostir-3, 3440 × 1440]
 ---
