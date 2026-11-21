@@ -7,15 +7,16 @@
 
 <style>
 	.skip {
-		position: absolute;
-		inset-inline-start: var(--space-m);
-		inset-block-start: var(--space-m);
-		z-index: 10;
-		padding: var(--space-xs) var(--space-m);
+		position: fixed;
+		inset-inline-start: var(--space-4);
+		inset-block-start: var(--space-4);
+		/* above the sticky header (40) and the bottom bar (50) */
+		z-index: 60;
+		padding: var(--space-2) var(--space-4);
 		border-radius: var(--radius);
 		background: var(--color-accent);
 		color: var(--color-accent-text);
-		font-weight: 500;
+		font-weight: var(--weight-medium);
 		transform: translateY(-200%);
 	}
 	.skip:focus {

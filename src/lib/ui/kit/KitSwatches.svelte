@@ -33,7 +33,7 @@
 	.swatches {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-		gap: var(--space-xs) var(--space-m);
+		gap: var(--space-2) var(--space-4);
 		max-width: none;
 		padding: 0;
 		list-style: none;
@@ -42,7 +42,7 @@
 	li {
 		display: flex;
 		align-items: center;
-		gap: var(--space-xs);
+		gap: var(--space-2);
 	}
 	.sample {
 		width: 1.5rem;

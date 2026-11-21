@@ -62,6 +62,15 @@ for (const path of PAGES) {
 		const skip = page.locator('a[href="#main"]');
 		await expect(skip).toBeFocused();
 		await expect(skip).toBeInViewport();
+		// drawn on top (not under the sticky header), with room around its words
+		expect(
+			await skip.evaluate((a) => {
+				const r = a.getBoundingClientRect();
+				const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+				const pad = parseFloat(getComputedStyle(a).paddingInlineStart);
+				return a.contains(top) && pad >= 8 && r.height >= 24;
+			})
+		).toBe(true);
 		await page.keyboard.press('Enter');
 		await expect(page.locator('main#main')).toBeFocused();
 	});

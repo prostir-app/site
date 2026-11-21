@@ -19,8 +19,8 @@
 
 <style>
 	.scheme {
-		margin-block: var(--space-xl);
-		padding: var(--space-l) var(--width-gutter);
+		margin-block: var(--space-6);
+		padding: var(--space-5) var(--width-gutter);
 		border: var(--stroke) solid var(--color-border);
 		border-radius: var(--radius-large);
 		background: var(--color-background);

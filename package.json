@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "check": "node scripts/prepare.js && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "check:contrast": "node scripts/contrast.js",
+		"check:vars": "node scripts/vars.js",
     "check:html": "html-validate \"build/**/*.html\"",
     "check:a11y": "playwright test",
     "check:budget": "node scripts/budget.js",
