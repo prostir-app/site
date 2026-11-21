@@ -5,6 +5,10 @@
 //    Vite copies a ?url file as it is, comments and all.
 //  - With SITE_MODE=publish, the /_kit/ gallery in every language (it is for development
 //    and previews, and the accessibility tests run on it).
+// And it gives every page its Content Security Policy (plans/site.md section 13), as a
+// meta tag: everything from the site itself, no third parties, the search's WebAssembly,
+// and the page's own inline scripts (the theme before the first paint) by their hash.
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { minify } from 'vite';
 import { join, relative, sep } from 'node:path';
@@ -64,3 +68,40 @@ for (const f of walk(join(build, '_app/immutable/assets')).filter((f) => f.endsW
 	if (r.errors?.length) throw new Error(`minify ${f}: ${r.errors.map((e) => e.message).join('; ')}`);
 	writeFileSync(f, r.code);
 }
+
+/** The policy of a page, with the hashes of its inline scripts. */
+function policy(/** @type {string} */ html) {
+	const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map(
+		(m) => `'sha256-${createHash('sha256').update(m[1] ?? '').digest('base64')}'`
+	);
+	return [
+		"default-src 'self'",
+		`script-src 'self' 'wasm-unsafe-eval' ${[...new Set(hashes)].join(' ')}`.trim(),
+		"style-src 'self'",
+		"img-src 'self' data:",
+		"font-src 'self'",
+		"media-src 'self'",
+		"connect-src 'self'",
+		"worker-src 'self'",
+		"object-src 'none'",
+		"base-uri 'self'",
+		"form-action 'self'"
+	].join('; ');
+}
+let pagesWithPolicy = 0;
+for (const f of walk(build).filter((f) => f.endsWith('.html'))) {
+	const html = readFileSync(f, 'utf8');
+	if (html.includes('http-equiv="Content-Security-Policy"')) continue;
+	const at = html.indexOf('<meta name="viewport"');
+	if (at < 0) continue;
+	const end = html.indexOf('>', at) + 1;
+	writeFileSync(f, `${html.slice(0, end)}\n\t\t<meta http-equiv="Content-Security-Policy" content="${policy(html)}">${html.slice(end)}`);
+	pagesWithPolicy++;
+}
+console.log(`postbuild: a Content Security Policy in ${pagesWithPolicy} pages`);
+
+// A name from data/ that was not filled in (%version%, %headsets%) never reaches a page.
+const unfilled = walk(build)
+	.filter((f) => f.endsWith('.html'))
+	.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/%(desktops|os|headsets|family|version)%/g)].map((m) => `${url(f)}: ${m[0]}`));
+if (unfilled.length) throw new Error(`postbuild: not filled in:\n${unfilled.join('\n')}`);
