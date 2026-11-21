@@ -6,7 +6,7 @@ description: "A free, open-source app: up to six virtual monitors for %desktops%
 hero:
   heading: Extra monitors for your PC, around you in a VR headset
   lead: "Real monitors for your computer, not pictures of windows: windows move onto them, and the mouse crosses from one screen to the next where they meet."
-  facts: Free, open source (GPL-3.0), no account. Latest version 0.1.1.
+  facts: Free, open source (GPL-3.0), no account. Latest version %version%.
   install: Install Prostir
   second: What Prostir does
 monitors:

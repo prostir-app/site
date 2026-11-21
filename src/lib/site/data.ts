@@ -6,6 +6,7 @@ import { getLocale } from '#lib/paraglide/runtime.js';
 import support from '../../../data/support.json';
 import install from '../../../data/install.json';
 import compare from '../../../data/compare.json';
+import release from '../../../data/release.json';
 import type { MarkValue } from '#lib/ui/Mark.svelte';
 import type { ComparisonProduct, ComparisonRow } from '#lib/ui/ComparisonTable.svelte';
 
@@ -99,7 +100,8 @@ export const planned = (): SupportEntry[] =>
 /**
  * Fills the names from the data file into a text: %desktops% (the desktops that work),
  * %os%, %headsets% (the headsets Prostir is made for), %family% (their family, "Meta
- * Quest"). Titles and descriptions use them; feature copy stays generic.
+ * Quest"), %version% (the latest release, from the tags). Titles and descriptions use
+ * them; feature copy stays generic.
  */
 export function fillData(text: string): string {
 	if (!text.includes('%')) return text;
@@ -109,6 +111,7 @@ export function fillData(text: string): string {
 		.replaceAll('%desktops%', list(works.map((x) => x.short)))
 		.replaceAll('%os%', list([...new Set(works.map((x) => x.os))]))
 		.replaceAll('%headsets%', list(primary.flatMap((h) => (h.tested.length ? h.tested : h.models))))
+		.replaceAll('%version%', release.version)
 		.replaceAll('%family%', list(primary.map((h) => ('name' in h && h.name ? h.name : h.id))));
 }
 

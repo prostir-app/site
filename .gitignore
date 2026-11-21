@@ -8,3 +8,4 @@ src/lib/ui/tokens/generated.css
 project.inlang/
 src/lib/paraglide/
 messages/xx.json
+data/release.json

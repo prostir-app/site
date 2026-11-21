@@ -1,6 +1,8 @@
-// Runs before every dev, build and check: CSS tokens from the window themes, the list
-// of languages from messages/, and the compiled Paraglide messages.
+// Runs before every dev, build and check: CSS tokens from the window themes, the latest
+// release from the tags, the list of languages from messages/, and the compiled
+// Paraglide messages.
 import './tokens.js';
+import './release.js';
 import { existsSync } from 'node:fs';
 import { compile } from '@inlang/paraglide-js';
 import { BASE, prepareLocales, readMessages } from './locales.js';

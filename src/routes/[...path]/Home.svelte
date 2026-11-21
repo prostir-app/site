@@ -62,7 +62,7 @@
 <HeroScene
 	heading={fillData(h.hero.heading)}
 	lead={fillData(h.hero.lead)}
-	facts={h.hero.facts}
+	facts={fillData(h.hero.facts)}
 	left={mon.video.short}
 	right={mon.desktop.short}
 >
