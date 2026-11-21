@@ -29,48 +29,43 @@
 	// System tabs. Without the script every system is shown under its heading.
 	const OS_KEY = 'prostir.os';
 	const groups = all(document, '[data-os-tabs]');
+	/** Each tab with the panel it controls. @param {HTMLElement} g */
+	const pairs = (g) =>
+		all(g, '[role=tab]').map((tab) => ({ tab, panel: document.getElementById(tab.getAttribute('aria-controls') ?? '') }));
 	/** @param {string | null} os @param {boolean} remember */
 	const pick = (os, remember) => {
 		for (const g of groups) {
-			const tabs = all(g, '[role=tab]');
-			const panels = all(g, '[data-os]');
-			const chosen = panels.some((p) => p.dataset.os === os) ? os : panels[0]?.dataset.os;
-			panels.forEach((p, i) => {
-				const on = p.dataset.os === chosen;
-				p.hidden = !on;
-				tabs[i]?.setAttribute('aria-selected', String(on));
-				if (tabs[i]) tabs[i].tabIndex = on ? 0 : -1;
-			});
+			const list = pairs(g);
+			const chosen = list.some((p) => p.panel?.dataset.os === os) ? os : list[0]?.panel?.dataset.os;
+			for (const { tab, panel } of list) {
+				const on = panel?.dataset.os === chosen;
+				if (panel) panel.hidden = !on;
+				tab.setAttribute('aria-selected', String(on));
+				tab.tabIndex = on ? 0 : -1;
+			}
 		}
 		if (remember && os) store.set(OS_KEY, os);
 	};
 	for (const g of groups) {
-		const list = g.querySelector('[role=tablist]');
-		const tabs = all(g, '[role=tab]');
-		const panels = all(g, '[data-os]');
-		if (!list || tabs.length !== panels.length) continue;
-		panels.forEach((p, i) => {
-			p.setAttribute('role', 'tabpanel');
-			p.setAttribute('aria-labelledby', tabs[i]?.id ?? '');
-		});
-		tabs.forEach((t, i) => {
-			t.addEventListener('click', () => pick(panels[i]?.dataset.os ?? null, true));
-			t.addEventListener('keydown', (e) => {
-				const keys = /** @type {Record<string, number>} */ ({
-					ArrowRight: i + 1,
-					ArrowLeft: i - 1,
-					Home: 0,
-					End: tabs.length - 1
-				});
-				const to = keys[e.key];
-				if (to === undefined) return;
+		const list = /** @type {HTMLElement | null} */ (g.querySelector('[role=tablist]'));
+		const items = pairs(g);
+		if (!list || items.some((p) => !p.panel)) continue;
+		const back = getComputedStyle(g).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+		items.forEach(({ tab, panel }, i) => {
+			panel?.setAttribute('role', 'tabpanel');
+			panel?.setAttribute('aria-labelledby', tab.id);
+			tab.addEventListener('click', () => pick(panel?.dataset.os ?? null, true));
+			tab.addEventListener('keydown', (e) => {
+				const last = items.length - 1;
+				const to = e.key === 'Home' ? 0 : e.key === 'End' ? last : e.key === back ? i - 1 : /^Arrow(Left|Right)$/.test(e.key) ? i + 1 : -2;
+				if (to === -2) return;
 				e.preventDefault();
-				const j = (to + tabs.length) % tabs.length;
-				pick(panels[j]?.dataset.os ?? null, true);
-				tabs[j]?.focus();
+				const next = items[(to + items.length) % items.length];
+				pick(next?.panel?.dataset.os ?? null, true);
+				next?.tab.focus();
 			});
 		});
-		/** @type {HTMLElement} */ (list).hidden = false;
+		list.hidden = false;
 		g.dataset.ready = '';
 	}
 	if (groups.length) pick(location.hash.slice(1) || store.get(OS_KEY), false);
