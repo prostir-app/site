@@ -8,7 +8,7 @@ export const WEB_TOML = new URL('../src/lib/ui/tokens/web.toml', import.meta.url
 
 /** The built-in palettes, in the order they are offered. The first is the default. */
 export const PALETTES = ['ink', 'graphite'];
-export const SCHEMES = ['light', 'dark'];
+export const SCHEMES = /** @type {const} */ (['light', 'dark']);
 
 const HEX = /^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/;
 
