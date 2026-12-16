@@ -1,0 +1,10 @@
+# Weekly pull requests for newer actions, including the pinned commit of Prostir's
+# claims workflow (.github/workflows/claims.yml), which is otherwise bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
